@@ -1,0 +1,2952 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ resume.basics.name | default: "Trần Minh Nhật" | escape }} | greenyb.cv — Silicon, Embedded &amp; Web Labs</title>
+  <meta name="description" content="{{ resume.basics.label | default: 'Computer Engineering Portfolio & Interactive Engineering Labs' | escape }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #06090c;
+  --bg-elev: #0b1116;
+  --surface: #0f171d;
+  --surface-2: #152028;
+  --surface-glass: rgba(12, 18, 23, 0.82);
+  --text: #ebf5ef;
+  --text-soft: #b8cdc2;
+  --muted: #7d968a;
+  --border: rgba(148, 198, 173, 0.14);
+  --border-strong: rgba(52, 211, 153, 0.34);
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --glow: 0 0 40px rgba(16, 185, 129, 0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #f3f7f5;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e9f1ed;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --text: #0c1914;
+  --text-soft: #2e453b;
+  --muted: #566e63;
+  --border: rgba(15, 45, 34, 0.12);
+  --border-strong: rgba(5, 150, 105, 0.35);
+  --emerald: #059669;
+  --emerald-bright: #10b981;
+  --cyan: #0284c7;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --violet: #7c3aed;
+  --shadow: 0 14px 36px rgba(10, 35, 24, 0.08);
+  --glow: 0 0 30px rgba(5, 150, 105, 0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 15% -5%, rgba(16, 185, 129, 0.13), transparent 65%),
+    radial-gradient(ellipse 70% 40% at 90% 5%, rgba(56, 189, 248, 0.09), transparent 60%),
+    linear-gradient(to right, rgba(148, 198, 173, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 198, 173, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+a { color: var(--emerald-bright); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, select, input { font-family: inherit; }
+code, pre, .mono { font-family: var(--font-mono); }
+
+.container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+/* Header & Navigation */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--surface-glass);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 64px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  font-weight: 700; letter-spacing: -0.02em; color: var(--text);
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(56,189,248,0.18));
+  border: 1px solid var(--border-strong);
+  color: var(--emerald-bright); font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  box-shadow: var(--glow);
+}
+.brand-sub { font-size: 11px; color: var(--muted); font-family: var(--font-mono); display: block; line-height: 1.1; }
+
+.nav-tabs {
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; scrollbar-width: none; padding: 4px 0;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  border: 1px solid transparent; background: transparent; color: var(--text-soft);
+  padding: 7px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+}
+.nav-tab:hover { background: rgba(148,198,173,0.08); color: var(--text); text-decoration: none; }
+.nav-tab.active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: var(--border-strong);
+  color: var(--emerald-bright);
+  font-weight: 600;
+}
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
+  border-radius: 9px; padding: 6px 10px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.18s ease;
+  white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.kbd {
+  font-family: var(--font-mono); font-size: 10.5px; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid var(--border); color: var(--muted);
+}
+
+/* Main & Section Layout */
+main { padding: 28px 0 72px; }
+/* Without JS (e.g. Ola.cv SSR), all 6 sections display cleanly stacked with dividers; with JS (.js-ready), tabs switch cleanly */
+.view { display: block; scroll-margin-top: 84px; padding-bottom: 48px; margin-bottom: 42px; border-bottom: 1px dashed var(--border); }
+.view:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+body.js-ready .view { display: none; padding-bottom: 0; margin-bottom: 0; border-bottom: none; animation: fadeIn 0.22s ease; }
+body.js-ready .view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.js-only-hint { display: none; }
+body.js-ready .js-only-hint { display: inline-flex; }
+.no-js-only { display: block; }
+body.js-ready .no-js-only { display: none; }
+details.spec-details { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: var(--surface-2); font-size: 12.5px; }
+details.spec-details summary { cursor: pointer; font-weight: 600; color: var(--emerald-bright); user-select: none; }
+details.spec-details[open] summary { margin-bottom: 8px; }
+.svg-chart { display: block; width: 100%; height: auto; }
+
+.hero {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(16,185,129,0.09) 0%, rgba(15,23,29,0.9) 48%, rgba(56,189,248,0.06) 100%);
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+[data-theme="light"] .hero {
+  background: linear-gradient(155deg, rgba(16,185,129,0.08) 0%, #ffffff 50%, rgba(2,132,199,0.06) 100%);
+}
+.hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: center; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 185, 129, 0.10);
+  font-family: var(--font-mono); font-size: 12px; color: var(--emerald-bright);
+  margin-bottom: 14px;
+}
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4.3vw, 46px);
+  line-height: 1.12; letter-spacing: -0.03em;
+}
+h2 { margin: 0 0 10px; font-size: clamp(20px, 2.5vw, 26px); letter-spacing: -0.02em; }
+h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+p { margin: 0 0 12px; color: var(--text-soft); }
+.lead { font-size: 16.5px; color: var(--text-soft); max-width: 66ch; }
+.accent-grad {
+  background: linear-gradient(90deg, var(--emerald-bright), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  padding: 9px 13px; border-radius: 11px; font-size: 13px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.18s ease;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--border-strong); transform: translateY(-1px); text-decoration: none; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--emerald), #0d9488);
+  border-color: transparent; color: #03150e;
+}
+.btn-primary:hover { filter: brightness(1.08); color: #03150e; }
+
+.spec-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px;
+}
+.spec-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px;
+}
+.spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+.spec-key { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+.spec-val { font-weight: 600; text-align: right; color: var(--text); }
+
+/* Grids & Cards */
+.section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 12px; margin: 32px 0 16px;
+}
+.section-eyebrow {
+  font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--emerald-bright); display: block; margin-bottom: 4px;
+}
+.grid { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.card-interactive:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+.kpi-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+.kpi-sub { font-size: 12px; color: var(--text-soft); margin-top: 3px; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-soft);
+}
+.chip-emerald { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.12); color: var(--emerald-bright); }
+.chip-cyan { border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.12); color: var(--cyan); }
+.chip-amber { border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.12); color: var(--amber); }
+.chip-rose { border-color: rgba(251,113,133,0.35); background: rgba(251,113,133,0.12); color: var(--rose); }
+.chip-violet { border-color: rgba(167,139,250,0.35); background: rgba(167,139,250,0.12); color: var(--violet); }
+
+.pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-soft);
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: 0.15s ease;
+}
+.pill-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.pill-btn.active {
+  background: rgba(16,185,129,0.16); border-color: var(--border-strong); color: var(--emerald-bright);
+}
+
+/* Lab & Simulator Controls */
+.lab-header {
+  border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), var(--surface) 55%);
+  margin-bottom: 18px;
+}
+.control-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--surface-2); margin-bottom: 16px;
+}
+.control-group { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.control-group label { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+select, input[type="range"] {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 13px;
+}
+input[type="range"] { padding: 0; accent-color: var(--emerald-bright); cursor: pointer; }
+
+.canvas-wrap {
+  position: relative; width: 100%; border-radius: 14px;
+  border: 1px solid var(--border); background: rgba(4, 7, 10, 0.72);
+  padding: 12px;
+}
+[data-theme="light"] .canvas-wrap { background: #f8fbf9; }
+canvas.sim-canvas { display: block; width: 100%; height: 290px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+tr.clickable-row { cursor: pointer; }
+tr.clickable-row:hover { background: rgba(16, 185, 129, 0.07); }
+tr.row-active { background: rgba(16, 185, 129, 0.13); }
+
+/* Code / Terminal Blocks */
+.terminal {
+  font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55;
+  background: #040709; color: #ccebd9; border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; overflow-x: auto; white-space: pre-wrap;
+}
+[data-theme="light"] .terminal { background: #111c17; color: #d6f5e3; }
+
+/* Pipeline Stepper & MOESI */
+.pipeline-stages {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0;
+}
+.stage-box {
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  background: var(--surface-2); text-align: center;
+}
+.stage-box.stall { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.10); }
+.stage-box.fwd { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.10); }
+.stage-name { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.stage-inst { font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-top: 6px; }
+.stage-note { font-size: 11.5px; color: var(--text-soft); margin-top: 4px; }
+
+/* Modal / Command Palette */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  background: rgba(2, 5, 7, 0.72); backdrop-filter: blur(6px);
+  align-items: flex-start; justify-content: center; padding: 72px 16px 24px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: min(680px, 100%); max-height: 82vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 18px; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65); padding: 18px;
+}
+.cmd-input {
+  width: 100%; padding: 11px 14px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 14px; outline: none; margin-bottom: 12px;
+}
+.cmd-input:focus { border-color: var(--emerald-bright); }
+.cmd-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px; cursor: pointer;
+}
+.cmd-item:hover { background: rgba(16, 185, 129, 0.12); }
+
+/* Progress Bars (Jungle Clear / Metrics) */
+.bar-track {
+  width: 100%; height: 10px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border); padding: 28px 0 42px;
+  color: var(--muted); font-size: 13px;
+}
+.footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+
+/* Print Harvard CV Styles */
+.print-only { display: none; }
+@media print {
+  body { background: #fff !important; color: #000 !important; background-image: none !important; }
+  .topbar, footer, .no-print, .view:not(#view-print-cv) { display: none !important; }
+  .print-only { display: block !important; }
+  .harvard-cv { color: #000; font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.35; padding: 0; }
+  .harvard-cv h1 { font-size: 18pt; text-align: center; margin: 0 0 4px; color: #000; }
+  .harvard-cv .cv-meta { text-align: center; font-size: 10pt; margin-bottom: 10px; }
+  .harvard-cv h2 { font-size: 12pt; border-bottom: 1px solid #000; text-transform: uppercase; margin: 10px 0 4px; padding-bottom: 2px; color: #000; }
+  .harvard-cv .cv-row { display: flex; justify-content: space-between; font-weight: bold; margin-top: 5px; }
+  .harvard-cv ul { margin: 2px 0 4px 18px; padding: 0; }
+  .harvard-cv li { margin: 1px 0; }
+}
+
+@media (max-width: 960px) {
+  .topbar-inner { flex-wrap: wrap; padding: 8px 0; row-gap: 6px; }
+  .nav-tabs { order: 3; width: 100%; border-top: 1px solid var(--border); padding: 8px 0 2px; }
+  .hero-grid, .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+  .pipeline-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding: 24px; }
+}
+@media (max-width: 640px) {
+  .kbd { display: none; }
+  .brand-sub { display: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <div class="brand-mark">GB</div>
+        <div>
+          <span>greenyb.cv</span>
+          <span class="brand-sub">{{ resume.basics.name | default: "Trần Minh Nhật" | escape }} · UIT CE</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <a class="nav-tab active" href="#view-hub" data-tab="hub">Hub &amp; CV</a>
+        <a class="nav-tab" href="#view-pm25" data-tab="pm25">PM2.5 FPGA</a>
+        <a class="nav-tab" href="#view-smartt" data-tab="smartt">SmartT Fleet</a>
+        <a class="nav-tab" href="#view-vibration" data-tab="vibration">Vibration FFT</a>
+        <a class="nav-tab" href="#view-wildrift" data-tab="wildrift">Wild Rift 7.3f</a>
+        <a class="nav-tab" href="#view-silicon" data-tab="silicon">Silicon &amp; Labs</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn js-only-hint" id="btn-cmd" title="Command Palette">⌘ Search <span class="kbd">Ctrl+K</span></button>
+        <button class="icon-btn js-only-hint" id="btn-lang" title="Toggle VI/EN">VI</button>
+        <button class="icon-btn js-only-hint" id="btn-theme" title="Toggle Dark/Light">☀ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container no-print">
+    <section id="view-hub" class="view active"><section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill"><span class="pulse-dot"></span><span>greenyb.cv • Kỹ sư Máy tính UIT K23 • Dự kiến 2027</span></div>
+          <h1>Từ <span class="accent-grad">RTL Silicon đến Edge IoT &amp; Web Labs</span></h1>
+          <p class="lead">Không gian tổng hợp hồ sơ kỹ thuật, các hệ thống phần cứng/nhúng và những ứng dụng web tương tác đã được nâng cấp &amp; hợp nhất từ các dự án của Trần Minh Nhật (GreeenyB).</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#view-pm25">⚡ Khám phá Labs bên dưới</a>
+            <a class="btn" href="https://github.com/GreeenyB" target="_blank" rel="noopener">GitHub / GreeenyB ↗</a>
+            <a class="btn" href="https://www.linkedin.com/in/tr%E1%BA%A7n-minh-nh%E1%BA%ADt-a7a376392/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-row"><span class="spec-key">ENGINEER</span><span class="spec-val">Trần Minh Nhật (GreeenyB)</span></div>
+          <div class="spec-row"><span class="spec-key">EDUCATION</span><span class="spec-val">UIT — VNU-HCM (2023–2027)</span></div>
+          <div class="spec-row"><span class="spec-key">CUMULATIVE GPA</span><span class="spec-val" style="color:var(--emerald-bright)">8.0 / 10</span></div>
+          <div class="spec-row"><span class="spec-key">ENGLISH</span><span class="spec-val">970 / 990 (L&amp;R)</span></div>
+          <div class="spec-row"><span class="spec-key">FOCUS</span><span class="spec-val">RTL / IC Design · Embedded · Web</span></div>
+          <div class="spec-row"><span class="spec-key">EMAIL</span><span class="spec-val"><a href="mailto:23521100@gm.uit.edu.vn">23521100@gm.uit.edu.vn</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid cols-4" style="margin-top:18px">
+      <a class="kpi-box card-interactive" href="#view-pm25" style="text-decoration:none;color:inherit">
+        <div class="kpi-label">PM2.5 FPGA IP · S=3</div>
+        <div class="kpi-value" style="color:var(--emerald-bright)">140/140</div>
+        <div class="kpi-sub">UART Tang Nano 9K · MAE 15.89 → 4.73</div>
+      </a>
+      <a class="kpi-box card-interactive" href="#view-smartt" style="text-decoration:none;color:inherit">
+        <div class="kpi-label">BÁCH KHOA INNOVATION '26</div>
+        <div class="kpi-value" style="color:var(--cyan)">SmartT</div>
+        <div class="kpi-sub">Round 2 · ESP32 + Telemetry Console</div>
+      </a>
+      <a class="kpi-box card-interactive" href="#view-silicon" style="text-decoration:none;color:inherit">
+        <div class="kpi-label">MOESI CACHE CONTROLLER</div>
+        <div class="kpi-value" style="color:var(--amber)">319 / 0</div>
+        <div class="kpi-sub">Checks / Errors · Scalable N=2..16</div>
+      </a>
+      <a class="kpi-box card-interactive" href="#view-wildrift" style="text-decoration:none;color:inherit">
+        <div class="kpi-label">MERGED ENGINEERING LABS</div>
+        <div class="kpi-value" style="color:var(--rose)">5 Modules</div>
+        <div class="kpi-sub">PM2.5 · SmartT · FFT · Wild Rift · RV32I</div>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Dự án &amp; Năng lực đã kiểm chứng</span>
+        <h2>Hệ sinh thái công trình phần cứng, nhúng &amp; phần mềm</h2>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-emerald">FPGA IP · UIT 2026</span><span class="mono" style="font-size:11.5px;color:var(--muted)">2026</span></div>
+        <h3>PM2.5 Adaptive-Bias FPGA IP Core</h3>
+        <p style="font-size:13.5px">Lõi RTL bus-independent hiệu chỉnh nền CAMS bằng số nguyên x16 (α = 1/8) qua QC hai tầng PurpleAir trên Tang Nano 9K.</p>
+        <div class="chip-row"><span class="chip">Verilog</span><span class="chip">Tang Nano 9K</span><span class="chip">APB3</span><span class="chip">UART 8N1</span></div>
+        <details class="spec-details"><summary>Thông số kiểm chứng 4 tầng</summary>
+          • MAE: 15.8884 → 4.7259 µg/m³ (415h)<br>• UART vật lý: 140/140 (0 mismatch)<br>• APB3 RTL: 89 giao dịch / 325 phép kiểm<br>• Tài nguyên: 490/8,640 LUT (6%), Fmax 58.705 MHz
+        </details>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-cyan">Bách Khoa Innovation 2026</span><span class="mono" style="font-size:11.5px;color:var(--muted)">Round 2</span></div>
+        <h3>SmartT Fuel Monitoring &amp; Telemetry</h3>
+        <p style="font-size:13.5px">Nguyên mẫu giám sát nhiên liệu đội xe (Team BKUIT): ESP32/ADS1115, lọc Median+EMA chống sóng sánh và React/SQLite console.</p>
+        <div class="chip-row"><span class="chip">ESP32</span><span class="chip">ADS1115</span><span class="chip">React/TanStack</span><span class="chip">SQLite</span></div>
+        <details class="spec-details"><summary>Kiến trúc 4 bề mặt</summary>
+          • SmartT_Core_Demo (Firmware + OLED)<br>• server/app.py (Python + SQLite API)<br>• apps/website &amp; apps/dashboard (React + Vite)
+        </details>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-amber">CE339 N06 · Edge IoT</span><span class="mono" style="font-size:11.5px;color:var(--muted)">2026</span></div>
+        <h3>Edge Vibration &amp; FFT Monitor</h3>
+        <p style="font-size:13.5px">Giám sát rung động động cơ/quạt 1 kHz bằng MPU6050 + ESP32, tính RMS, Crest Factor, phổ FFT 20–30/45–55 Hz qua MQTT.</p>
+        <div class="chip-row"><span class="chip">ESP32</span><span class="chip">MPU6050</span><span class="chip">MQTT</span><span class="chip">FastAPI</span></div>
+        <details class="spec-details"><summary>Hợp đồng giao tiếp &amp; kiểm thử</summary>
+          • Topic base: ce339/N06/e2/esp32-01<br>• 25 Python tests + host-compiled C checks<br>• Chế độ Normal / Imbalance / Loose Mounting
+        </details>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-emerald">CE213 · Digital RTL</span><span class="mono" style="font-size:11.5px;color:var(--muted)">Feb–Jun 2026</span></div>
+        <h3>RISC-V RV32I 5-Stage Processor</h3>
+        <p style="font-size:13.5px">Đồng phát triển CPU RV32I 5 tầng pipeline (IF/ID/EX/MEM/WB) hỗ trợ forwarding EX/MEM &amp; MEM/WB, load-use stall và branch redirect.</p>
+        <div class="chip-row"><span class="chip">Verilog</span><span class="chip">Quartus</span><span class="chip">ModelSim</span></div>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-cyan">CE206 · Cache Coherence</span><span class="mono" style="font-size:11.5px;color:var(--muted)">2026</span></div>
+        <h3>MOESI Directory Cache Controller</h3>
+        <p style="font-size:13.5px">Bộ điều khiển coherence N-core (I/E/M/S/O &amp; UN/SH/EX) kiểm chứng co-simulation Python golden model (319 checks, 0 errors).</p>
+        <div class="chip-row"><span class="chip">Verilog-2001</span><span class="chip">Python Scoreboard</span><span class="chip">N=2..16</span></div>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-rose">Web App · Patch 7.3f</span><span class="mono" style="font-size:11.5px;color:var(--muted)">Nov 2026</span></div>
+        <h3>Wild Rift Meta &amp; DPS Lab</h3>
+        <p style="font-size:13.5px">App React 19 phân tích Meta Server Trung Quốc (143 tướng), 16 cặp Botlane, tốc độ Clear Rừng 1:25 và mô phỏng DPS Crit 200%/230%.</p>
+        <div class="chip-row"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Recharts</span></div>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-violet">CE118 · CE201 · CE222</span><span class="mono" style="font-size:11.5px;color:var(--muted)">2025–2026</span></div>
+        <h3>FP16 FPU, CMOS Flow &amp; RISC-V ISS</h3>
+        <p style="font-size:13.5px">FPU FP16 (Verilog/BDF), thiết kế layout cell CMOS (Custom Compiler, HSPICE, StarRC, DRC/LVS) và Assembler + Cache Sim + ISS Python.</p>
+        <div class="chip-row"><span class="chip">Synopsys</span><span class="chip">HSPICE</span><span class="chip">StarRC</span><span class="chip">Python</span></div>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-amber">CE224 · STM32 + ESP32</span><span class="mono" style="font-size:11.5px;color:var(--muted)">Nov 2025–Jan 2026</span></div>
+        <h3>Dual-MCU Power Monitoring System</h3>
+        <p style="font-size:13.5px">Đo điện áp/dòng AC với STM32F407 + ESP32, cảm biến ZMPT101B/SCT013, hiệu chuẩn ADC, RMS, UART liên MCU, OLED &amp; bảo vệ SSR.</p>
+        <div class="chip-row"><span class="chip">STM32F407</span><span class="chip">ESP32</span><span class="chip">I2C OLED</span><span class="chip">Watchdog</span></div>
+      </article>
+
+      <article class="card card-interactive">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip chip-cyan">Python · PyQt5 · D3D11</span><span class="mono" style="font-size:11.5px;color:var(--muted)">Nov 2026</span></div>
+        <h3>Core Keeper v1.3 Editor &amp; Tools</h3>
+        <p style="font-size:13.5px">Trình chỉnh save an toàn (1,927 vật phẩm, 130 ô đồ, D3D11 Brotli map viewer), kết hợp IE106 UI Audit &amp; UIT Car Racing DeepLab.</p>
+        <div class="chip-row"><span class="chip">Python 3.13</span><span class="chip">PyQt5</span><span class="chip">Brotli</span></div>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Nền tảng học thuật UIT</span>
+        <h2>Bảng điểm chuyên ngành &amp; Kỹ năng cốt lõi</h2>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Kỹ năng &amp; Công cụ (Technical Stack)</h3>
+        <div style="margin-top:10px">
+          <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:6px">RTL &amp; Digital Design</div>
+          <div class="chip-row"><span class="chip chip-emerald">Verilog-2001</span><span class="chip chip-emerald">SystemVerilog (Labs)</span><span class="chip chip-emerald">Quartus</span><span class="chip chip-emerald">ModelSim</span><span class="chip chip-emerald">APB3 / UART</span><span class="chip chip-emerald">Tang Nano 9K</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:6px">VLSI &amp; IC Flow</div>
+          <div class="chip-row"><span class="chip chip-cyan">Synopsys Custom Compiler</span><span class="chip chip-cyan">HSPICE</span><span class="chip chip-cyan">StarRC</span><span class="chip chip-cyan">DRC / LVS</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:6px">Embedded &amp; Software</div>
+          <div class="chip-row"><span class="chip chip-amber">STM32F407 / HAL</span><span class="chip chip-amber">ESP32 / FreeRTOS</span><span class="chip chip-amber">C / C++</span><span class="chip chip-violet">Python</span><span class="chip chip-violet">TypeScript / React</span><span class="chip chip-violet">FastAPI / SQLite</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Điểm học phần tiêu biểu UIT (GPA 8.0/10)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Mã</th><th>Học phần</th><th>Điểm</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="color:var(--emerald-bright)">CE201</td><td>Project 1 (Assembler, ISS &amp; Cache Sim)</td><td class="mono"><strong>9.0</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">CE222</td><td>Digital IC Design (CMOS/VLSI Flow)</td><td class="mono"><strong>8.8</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">CE103</td><td>Microprocessors &amp; Microcontrollers</td><td class="mono"><strong>8.7</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">CE122</td><td>Circuit Analysis</td><td class="mono"><strong>8.5</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">IE106</td><td>User Interface Design</td><td class="mono"><strong>8.5</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">CE213</td><td>Digital System Design with HDL</td><td class="mono"><strong>8.1</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">IT007</td><td>Operating Systems</td><td class="mono"><strong>8.1</strong></td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">CE224</td><td>Embedded System Design</td><td class="mono"><strong>7.9</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div></section>
+    <section id="view-pm25" class="view"><div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-emerald">UIT IC Design Competition 2026</span>
+        <span class="chip chip-cyan">Tang Nano 9K · GW1NR-9</span>
+        <span class="chip chip-amber">Upgraded from sma_ema_dual_ema_analysis.html</span>
+      </div>
+      <h2>PM2.5 Adaptive-Bias FPGA IP &amp; Dual-EMA Lab</h2>
+      <p>Lõi RTL bus-independent hiệu chỉnh nền CAMS bằng độ lệch thích nghi số nguyên x16 (α = 1/8, S=3) qua QC hai tầng PurpleAir, xuất song song <strong>APB3</strong> (SoC) &amp; <strong>UART 115200</strong> (Tang Nano 9K).</p>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:16px">
+      <div class="kpi-box"><div class="kpi-label">MAE CAMS → FUSED (S=3)</div><div class="kpi-value" style="color:var(--emerald-bright)">15.89 → 4.73</div><div class="kpi-sub">µg/m³ trên 415 giờ kiểm định</div></div>
+      <div class="kpi-box"><div class="kpi-label">UART VẬT LÝ</div><div class="kpi-value" style="color:var(--cyan)">140 / 140</div><div class="kpi-sub">0 mismatch trên Tang Nano 9K</div></div>
+      <div class="kpi-box"><div class="kpi-label">FPGA RESOURCE</div><div class="kpi-value" style="color:var(--amber)">6% LUTs</div><div class="kpi-sub">490/8,640 LUT · Fmax 58.705 MHz</div></div>
+      <div class="kpi-box"><div class="kpi-label">HYSTERESIS ALERT</div><div class="kpi-value" style="color:var(--rose)">≥ 35.375</div><div class="kpi-sub">Bật ≥ 566 (x16) · Tắt ≤ 512 (32.0)</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <strong>Đáp ứng Dual-EMA &amp; Hiệu chỉnh x16 khi PM2.5 tăng đột biến / có spike nhiễu QC</strong>
+        <span class="mono" style="font-size:11.5px;color:var(--muted)">Đỏ: Đo thô · Vàng: SMA · Xanh lá: Fused / EMA nhanh · Xanh dương: EMA chậm</span>
+      </div>
+      <div class="canvas-wrap">
+        <svg viewBox="0 0 860 270" class="svg-chart" aria-label="Biểu đồ PM2.5 Dual EMA và Fused x16">
+          <g stroke="rgba(148,198,173,0.14)" stroke-width="1">
+            <line x1="50" y1="230" x2="830" y2="230"/><line x1="50" y1="180" x2="830" y2="180"/>
+            <line x1="50" y1="130" x2="830" y2="130"/><line x1="50" y1="80" x2="830" y2="80"/><line x1="50" y1="30" x2="830" y2="30"/>
+          </g>
+          <line x1="50" y1="145" x2="830" y2="145" stroke="#f59e0b" stroke-dasharray="5 5" stroke-width="1.5"/>
+          <text x="58" y="138" fill="#f59e0b" font-size="11" font-family="monospace">Alert Threshold &gt;= 35.375 ug/m3 (566 x16)</text>
+          <polyline fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 4" points="50,210 130,206 210,202 290,196 370,84 450,74 530,92 610,145 690,185 770,198 830,204"/>
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2.4" points="50,210 130,208 210,205 290,201 370,165 450,132 530,115 610,130 690,152 770,174 830,186"/>
+          <polyline fill="none" stroke="#34d399" stroke-width="3.2" points="50,210 130,207 210,203 290,198 370,122 450,94 530,104 610,136 690,168 770,188 830,196"/>
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.6" points="50,210 130,209 210,207 290,204 370,182 450,162 530,148 610,144 690,154 770,168 830,178"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>APB3 Register Map (10 thanh ghi SoC)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Offset</th><th>Register</th><th>Access</th><th>Chức năng</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="color:var(--emerald-bright)">0x00</td><td class="mono">IP_ID</td><td class="mono">RO</td><td>0x504D3235 ("PM25")</td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">0x08</td><td class="mono">CONTROL</td><td class="mono">RW/CMD</td><td>PROCESS, SAMPLE_VALID, QC_OK</td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">0x0C / 0x10</td><td class="mono">CAMS / PA_X16</td><td class="mono">RW</td><td>Giá trị đầu vào số nguyên x16</td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">0x18</td><td class="mono">STATUS</td><td class="mono">RO</td><td>BUSY, DONE, ACCEPTED, ALERT, LEVEL</td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">0x1C / 0x20</td><td class="mono">RESULT / BIAS</td><td class="mono">RO</td><td>Fused pF[t] &amp; Bias b[t+1]</td></tr>
+              <tr><td class="mono" style="color:var(--emerald-bright)">0x24</td><td class="mono">CONFIG</td><td class="mono">RO</td><td>0x1003 (alpha_shift S=3, scale x16)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Benchmark Hệ số S=2..6 (415 giờ kiểm định)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>S</th><th>α</th><th>MAE</th><th>RMSE</th><th>Std (x16)</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">2</td><td class="mono">1/4</td><td class="mono">4.2633</td><td class="mono">6.0729</td><td class="mono">71.23</td></tr>
+              <tr class="row-active"><td class="mono">3 ★</td><td class="mono">1/8</td><td class="mono">4.7259</td><td class="mono">6.7801</td><td class="mono">51.75</td></tr>
+              <tr><td class="mono">4</td><td class="mono">1/16</td><td class="mono">4.9440</td><td class="mono">7.1817</td><td class="mono">36.46</td></tr>
+              <tr><td class="mono">5</td><td class="mono">1/32</td><td class="mono">5.3190</td><td class="mono">7.4608</td><td class="mono">26.64</td></tr>
+              <tr><td class="mono">6</td><td class="mono">1/64</td><td class="mono">6.0211</td><td class="mono">7.9180</td><td class="mono">18.63</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div></section>
+    <section id="view-smartt" class="view"><div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-cyan">Bách Khoa Innovation 2026 · Round 2</span>
+        <span class="chip chip-emerald">Team BKUIT (HCMUT · UIT · RMIT)</span>
+        <span class="chip chip-amber">ESP32 + ADS1115 + React/TanStack + SQLite</span>
+      </div>
+      <h2>SmartT — Fuel Monitoring &amp; Fleet Telemetry Console</h2>
+      <p>Trust The Signal: kết hợp mức nhiên liệu, khóa điện (Ignition), chuyển động IMU và GPS trong một luồng telemetry thống nhất: <strong>Read → Stabilize (Median + EMA) → Classify → Review</strong>.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <strong>Lọc sóng sánh ADS1115 (Raw vàng đứt vs Stabilized xanh cyan)</strong>
+        </div>
+        <div class="canvas-wrap">
+          <svg viewBox="0 0 640 220" class="svg-chart" aria-label="Biểu đồ SmartT lọc nhiên liệu">
+            <g stroke="rgba(148,198,173,0.14)" stroke-width="1">
+              <line x1="40" y1="190" x2="620" y2="190"/><line x1="40" y1="140" x2="620" y2="140"/>
+              <line x1="40" y1="90" x2="620" y2="90"/><line x1="40" y1="40" x2="620" y2="40"/>
+            </g>
+            <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 3" points="40,80 90,65 140,94 190,72 240,96 290,145 340,152 390,148 450,154 520,156 620,160"/>
+            <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="40,80 110,82 180,85 240,88 285,112 330,142 390,149 480,154 620,159"/>
+            <circle cx="285" cy="112" r="5" fill="#fb7185"/>
+            <text x="296" y="106" fill="#fb7185" font-size="11" font-family="monospace">Event: Sudden Drop (Ignition OFF)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4 Bề mặt kiến trúc hệ thống SmartT</h3>
+        <ul style="margin:10px 0 0 18px;color:var(--text-soft);font-size:13.5px">
+          <li><strong>SmartT_Core_Demo:</strong> Firmware ESP32 đọc ADS1115, lọc Median/EMA, phát hiện sự kiện &amp; hiển thị OLED.</li>
+          <li><strong>server/app.py:</strong> Python + SQLite Telemetry API (<code>/api/health</code>, <code>/api/latest</code>, <code>/api/history</code>, <code>/api/events</code>, <code>/api/ingest</code>).</li>
+          <li><strong>apps/website &amp; apps/dashboard:</strong> Giao diện React + TanStack Start + Recharts cho đội xe.</li>
+        </ul>
+      </div>
+    </div></section>
+    <section id="view-vibration" class="view"><div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-amber">CE339 Group N06 · Topic E2</span>
+        <span class="chip chip-emerald">ESP32 + MPU6050 (1 kHz)</span>
+        <span class="chip chip-cyan">MQTT + FastAPI + SQLite</span>
+      </div>
+      <h2>Edge Vibration &amp; FFT Condition Monitor</h2>
+      <p>Nâng cấp dashboard giám sát rung động quạt/động cơ: tính RMS, Absolute Peak, Crest Factor và năng lượng phổ <strong>1x (20–30 Hz)</strong> / <strong>2x (45–55 Hz)</strong> qua MQTT.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <strong>Phổ FFT minh họa: Imbalance (25 Hz) &amp; Loose Mounting (50 Hz)</strong>
+        <div class="canvas-wrap" style="margin-top:10px">
+          <svg viewBox="0 0 640 210" class="svg-chart" aria-label="Biểu đồ phổ FFT rung động">
+            <g stroke="rgba(148,198,173,0.14)" stroke-width="1">
+              <line x1="40" y1="180" x2="620" y2="180"/><line x1="40" y1="130" x2="620" y2="130"/>
+              <line x1="40" y1="80" x2="620" y2="80"/><line x1="40" y1="30" x2="620" y2="30"/>
+            </g>
+            <rect x="70" y="164" width="24" height="16" fill="#38bdf8"/><text x="68" y="196" fill="#8aa599" font-size="10" font-family="monospace">10Hz</text>
+            <rect x="170" y="122" width="24" height="58" fill="#f59e0b"/><text x="166" y="196" fill="#f59e0b" font-size="10" font-family="monospace">25Hz (1x)</text>
+            <rect x="270" y="168" width="24" height="12" fill="#38bdf8"/><text x="268" y="196" fill="#8aa599" font-size="10" font-family="monospace">35Hz</text>
+            <rect x="370" y="42" width="24" height="138" fill="#fb7185"/><text x="364" y="196" fill="#fb7185" font-size="10" font-family="monospace">50Hz (2x)</text>
+            <rect x="470" y="170" width="24" height="10" fill="#38bdf8"/><text x="468" y="196" fill="#8aa599" font-size="10" font-family="monospace">65Hz</text>
+            <rect x="550" y="172" width="24" height="8" fill="#38bdf8"/><text x="548" y="196" fill="#8aa599" font-size="10" font-family="monospace">75Hz</text>
+          </svg>
+        </div>
+      </div>
+      <div class="card">
+        <h3>MQTT Interface Contract &amp; Verification</h3>
+        <div class="terminal" style="margin-top:10px">Topic base: ce339/N06/e2/esp32-01
+  /telemetry  -&gt; QoS 0 (RMS, Peak, Crest, FFT 1x/2x)
+  /status     -&gt; QoS 0/1 retained + Last Will
+  /cmd / /ack -&gt; Command ID, 15s TTL, duplicate caching
+
+Tests: 25 Python tests + host-compiled C logic PASS</div>
+      </div>
+    </div></section>
+    <section id="view-wildrift" class="view"><div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-rose">Patch 7.3f · Center Stage</span>
+        <span class="chip chip-amber">Crit 200% / 230% · AS Cap 3.00/s</span>
+        <span class="chip chip-cyan">Ported from D:/Game/Wildrift</span>
+      </div>
+      <h2>Wild Rift Meta, Bài Dị &amp; DPS Lab (Patch 7.3f)</h2>
+      <p>Tổng hợp số liệu thực Server Trung Quốc (<code>lolm.qq.com</code>), cặp Botlane bài dị/meta chuẩn và cuộc đua Clear Rừng 6 bãi trước mốc Cua <strong>1:25</strong>.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Top Botlane Combos (Patch 7.3f)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Cặp Botlane</th><th>WR</th><th>Trang bị cốt lõi 7.3f</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Seraphine + Sona</strong></td><td class="mono" style="color:var(--emerald-bright)">55.1%</td><td>Echoes of Helia + Diadem of Songs</td></tr>
+              <tr><td><strong>Jarvan IV + Swain</strong></td><td class="mono" style="color:var(--emerald-bright)">54.4%</td><td>Nhật Thực / Trượng Trường Sinh + Zhonya</td></tr>
+              <tr><td><strong>Nilah + Senna</strong></td><td class="mono" style="color:var(--emerald-bright)">54.2%</td><td>Nỏ Tử Thủ + Vô Cực Kiếm (230%)</td></tr>
+              <tr><td><strong>Lucian + Galio</strong></td><td class="mono" style="color:var(--emerald-bright)">53.9%</td><td>Yun Tal Wildarrows + Lưỡi Hái</td></tr>
+              <tr><td><strong>Caitlyn + Zilean</strong></td><td class="mono" style="color:var(--emerald-bright)">53.9%</td><td>Hexoptics C44 + Đại Bác Liên Thanh</td></tr>
+              <tr><td><strong>Lucian + Braum</strong></td><td class="mono" style="color:var(--cyan)">53.3%</td><td>Yun Tal + Băng Giáp / Iron Solari</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tốc độ Clear Rừng 6 Bãi (Mốc Cua 1:25)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Tướng Rừng</th><th>Clear</th><th>HP</th><th>WR CN</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Brand (Bài dị)</strong></td><td class="mono" style="color:var(--emerald-bright)">1:18</td><td class="mono">82%</td><td class="mono">53.1%</td></tr>
+              <tr><td><strong>Nidalee</strong></td><td class="mono" style="color:var(--emerald-bright)">1:19</td><td class="mono">85%</td><td class="mono">53.6%</td></tr>
+              <tr><td><strong>Vi / Nautilus</strong></td><td class="mono">1:20–1:21</td><td class="mono">88–90%</td><td class="mono">52.6%</td></tr>
+              <tr><td><strong>Shen (Bài dị CN)</strong></td><td class="mono">1:24</td><td class="mono">91%</td><td class="mono" style="color:var(--amber)">55.2%</td></tr>
+              <tr><td><strong>Rammus (Top WR)</strong></td><td class="mono">1:25</td><td class="mono">89%</td><td class="mono" style="color:var(--amber)">56.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div></section>
+    <section id="view-silicon" class="view"><div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-emerald">CE213 · RV32I 5-Stage</span>
+        <span class="chip chip-cyan">CE206 · MOESI N-Core</span>
+        <span class="chip chip-violet">Software &amp; AI Notes</span>
+      </div>
+      <h2>Silicon Architecture &amp; Project Archive</h2>
+      <p>Kiến trúc 5 tầng <strong>RISC-V RV32I</strong> (Forwarding &amp; Load-Use Hazard), bộ điều khiển <strong>MOESI Cache Coherence</strong> (319 checks, 0 errors), cùng kho công cụ phần mềm &amp; ghi chú Gemini Business.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>RISC-V RV32I 5-Stage Pipeline (Hazard Sequence)</h3>
+        <div class="pipeline-stages">
+          <div class="stage-box"><div class="stage-name">IF</div><div class="stage-inst">SUB x5,x3,x6</div><div class="stage-note">Active</div></div>
+          <div class="stage-box fwd"><div class="stage-name">ID</div><div class="stage-inst">ADD x3,x1,x4</div><div class="stage-note">MEM/WB Fwd</div></div>
+          <div class="stage-box stall"><div class="stage-name">EX</div><div class="stage-inst">BUBBLE (NOP)</div><div class="stage-note">Load-Use Stall</div></div>
+          <div class="stage-box"><div class="stage-name">MEM</div><div class="stage-inst">LW x1,0(x2)</div><div class="stage-note">Data Ready</div></div>
+          <div class="stage-box"><div class="stage-name">WB</div><div class="stage-inst">IDLE</div><div class="stage-note">—</div></div>
+        </div>
+        <div class="terminal">MOESI Directory Controller (CE206 DA2):
+• Cache states: I, E, M, S, O | Directory: UN, SH, EX
+• Smoke test: N = 2 / 4 / 8 / 16 cores | 319 checks, 0 errors</div>
+      </div>
+
+      <div class="card">
+        <h3>Kho Công Cụ &amp; Ghi Chú Gemini Business</h3>
+        <ul style="margin:10px 0 0 18px;color:var(--text-soft);font-size:13.5px">
+          <li><strong>Core Keeper v1.3 Editor:</strong> Python 3.13 + PyQt5 + Brotli D3D11 compute shader map (1,927 items, 130 slots).</li>
+          <li><strong>Ôn tập Luật Thanh tra &amp; Đất đai:</strong> <a href="https://greeenyb.github.io/ontap-luat-thanhtra-datdai-2025/" target="_blank" rel="noopener">Web trắc nghiệm 570 câu ↗</a>.</li>
+          <li><strong>IE106 UI Audit &amp; UIT Car Racing:</strong> Nghiên cứu TMĐT Ananas/Arora &amp; DeepLab segmentation MASK120/160.</li>
+          <li><strong>Gemini Business &amp; greenyb.cv:</strong> Tạo email chuyển tiếp <code>admin@greenyb.cv</code> để kích hoạt trial 30 ngày tại <code>business.gemini.google</code> hoặc xác thực TXT/MX Google Workspace; dùng <code>.edu.vn</code> nếu cần gói Sinh viên Google AI Pro 1 năm.</li>
+        </ul>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="no-print">
+    <div class="container footer-flex">
+      <div>
+        <strong>{{ resume.basics.name | default: "Trần Minh Nhật" | escape }}</strong> ({{ resume.basics.label | default: "Computer Engineering — UIT VNU-HCM" | escape }}) ·
+        <a href="mailto:{{ resume.basics.email | default: '23521100@gm.uit.edu.vn' | escape }}">{{ resume.basics.email | default: "23521100@gm.uit.edu.vn" | escape }}</a>
+      </div>
+      <div class="mono" style="font-size:12px">
+        greenyb.cv · Unified Interactive Engineering Hub
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Harvard Resume (matching D:\UIT\Intern\main.tex) -->
+  <section id="view-print-cv" class="print-only harvard-cv">
+    <h1>{{ resume.basics.name | default: "TRẦN MINH NHẬT" | escape }}</h1>
+    <div class="cv-meta">
+      Email: {{ resume.basics.email | default: "23521100@gm.uit.edu.vn" | escape }} &nbsp;|&nbsp;
+      Web: https://greenyb.cv &nbsp;|&nbsp;
+      GitHub: github.com/GreeenyB &nbsp;|&nbsp;
+      LinkedIn: linkedin.com/in/trần-minh-nhật-a7a376392
+    </div>
+
+    <h2>Education</h2>
+    <div class="cv-row"><span>University of Information Technology — VNU-HCM</span><span>Thủ Đức, TP.HCM</span></div>
+    <div class="cv-row" style="font-weight:normal"><span>B.Eng. in Computer Engineering, GPA: 8.0/10</span><span>Expected 2027</span></div>
+    <p style="margin:3px 0 0"><strong>Relevant Coursework:</strong> Digital System Design with HDL, VLSI Design, Digital Logic, Embedded Systems, Microprocessors &amp; Microcontrollers, Electronics, Computer Architecture, Operating Systems.</p>
+
+    <h2>Projects</h2>
+    <div class="cv-row"><span>PM2.5 Adaptive-Bias FPGA IP Core <em>(Verilog, Tang Nano 9K, APB3, UART)</em></span><span>2026</span></div>
+    <ul>
+      <li>Bus-independent x16 integer adaptive-bias RTL core (α = 1/8) reducing CAMS MAE from 15.8884 to 4.7259 µg/m³ across 415h validation.</li>
+      <li>Verified 140/140 physical UART transactions (0 mismatch) on Tang Nano 9K (6% LUTs, 58.7 MHz Fmax) and 89/325 APB3 RTL checks.</li>
+    </ul>
+
+    <div class="cv-row"><span>RISC-V RV32I Pipelined Processor <em>(Verilog, Quartus, ModelSim)</em></span><span>Feb–Jun 2026</span></div>
+    <ul>
+      <li>Co-developed a 5-stage RV32I processor with forwarding, load-use stalling, and branch/jump redirect handling.</li>
+      <li>Verified LSU, control, forwarding/hazard logic and memory behavior with Quartus and ModelSim testbenches.</li>
+    </ul>
+
+    <div class="cv-row"><span>MOESI Directory-Based Cache Coherence Controller <em>(Verilog, Python)</em></span><span>2026</span></div>
+    <ul>
+      <li>Parameterized N-core directory-based MOESI controller (I/E/M/S/O &amp; UN/SH/EX) with Python golden model scoreboard (319 checks, 0 errors; N=2..16).</li>
+    </ul>
+
+    <div class="cv-row"><span>FP16 Floating-Point Unit <em>(Verilog, Quartus, BDF)</em></span><span>Dec 2025</span></div>
+    <ul>
+      <li>Designed a half-precision FPU with add/sub and multi-cycle FSM-based multiply/divide datapath and controller separation.</li>
+    </ul>
+
+    <div class="cv-row"><span>Power Monitoring System <em>(STM32F4, ESP32, C)</em></span><span>Nov 2025–Jan 2026</span></div>
+    <ul>
+      <li>Built an STM32F407 + ESP32 power monitor with ZMPT101B/SCT013 sensors, SSD1306 OLED via I2C, ADC RMS math, UART, SSR protection &amp; watchdog.</li>
+    </ul>
+
+    <div class="cv-row"><span>RISC-V Assembler, Cache Simulator &amp; ISS <em>(Python, RISC-V)</em></span><span>Feb–Jun 2026</span></div>
+    <ul>
+      <li>Team Project 1 (9.0/10): two-pass RV32I assembler, configurable split L1 / unified L2 cache simulator, and RISC-V ISS.</li>
+    </ul>
+
+    <div class="cv-row"><span>CMOS/VLSI Cell Design Flow <em>(Synopsys Custom Compiler, HSPICE, StarRC)</em></span><span>Mar–Jun 2026</span></div>
+    <ul>
+      <li>Completed schematic, layout, DRC/LVS, parasitic extraction, and post-layout simulation for CMOS standard cells (Digital IC Design 8.8/10).</li>
+    </ul>
+
+    <h2>Skills &amp; Languages</h2>
+    <ul>
+      <li><strong>HDL &amp; Digital Design:</strong> Verilog, Intel Quartus, ModelSim, RTL, FSM, testbench, APB3/UART</li>
+      <li><strong>VLSI &amp; IC Tools:</strong> Synopsys Custom Compiler, HSPICE, StarRC, DRC/LVS, parasitic extraction, post-layout simulation</li>
+      <li><strong>Embedded &amp; Software:</strong> STM32F4, CubeIDE, FreeRTOS coursework, ESP32, C/C++, Python, TypeScript/React, Git, Linux, LaTeX</li>
+      <li><strong>Languages:</strong> Vietnamese (Native), English (TOEIC 970 / 990 Listening &amp; Reading)</li>
+    </ul>
+
+    <h2>Activities</h2>
+    <div class="cv-row"><span>Bách Khoa Innovation 2026 — SmartT <em>(Team BKUIT, ESP32, React, Python)</em></span><span>2026</span></div>
+    <ul>
+      <li>Round 2 participant; contributed to an ESP32 fleet fuel-monitoring prototype with ADS1115 acquisition, Median/EMA filtering, OLED, and dashboard.</li>
+    </ul>
+  </section>
+
+  <!-- Command Palette Modal -->
+  <div id="cmd-modal" class="modal-backdrop no-print">
+    <div class="modal-card">
+      <input id="cmd-input" class="cmd-input" placeholder="Tìm tab, lab mô phỏng hoặc thao tác (Ctrl+K)..." />
+      <div id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop no-print">
+    <div class="modal-card" id="detail-modal-body"></div>
+  </div>
+
+  <script>
+(function() {
+'use strict';
+// Verified project, CV, and lab datasets for greenyb.cv (Trần Minh Nhật - GreeenyB)
+
+const PROFILE = {
+  name: 'Trần Minh Nhật',
+  alias: 'GreeenyB',
+  domain: 'greenyb.cv',
+  university: 'University of Information Technology — VNU-HCM',
+  degree: {
+    vi: 'Kỹ sư Kỹ thuật Máy tính (K2023 · Dự kiến 2027)',
+    en: 'B.Eng. in Computer Engineering (Cohort 2023 · Expected 2027)',
+  },
+  gpa: '8.0 / 10',
+  toeic: '970 / 990 (L&R)',
+  location: 'Thủ Đức, TP. Hồ Chí Minh',
+  email: '23521100@gm.uit.edu.vn',
+  github: 'https://github.com/GreeenyB',
+  linkedin: 'https://www.linkedin.com/in/tr%E1%BA%A7n-minh-nh%E1%BA%ADt-a7a376392/',
+  smarttRepo: 'https://github.com/GreeenyB/SmartT',
+  coursework: [
+    { code: 'CE201', name: 'Project 1 (Assembler, ISS & Cache Sim)', score: '9.0' },
+    { code: 'CE222', name: 'Digital IC Design (CMOS/VLSI Flow)', score: '8.8' },
+    { code: 'CE103', name: 'Microprocessors & Microcontrollers', score: '8.7' },
+    { code: 'CE122', name: 'Circuit Analysis', score: '8.5' },
+    { code: 'IE106', name: 'User Interface Design', score: '8.5' },
+    { code: 'CE213', name: 'Digital System Design with HDL', score: '8.1' },
+    { code: 'IT007', name: 'Operating Systems', score: '8.1' },
+    { code: 'CE224', name: 'Embedded System Design', score: '7.9' },
+  ],
+  skills: [
+    {
+      group: 'RTL & Digital Design',
+      tone: 'emerald',
+      items: ['Verilog-2001', 'SystemVerilog (Labs)', 'Intel Quartus', 'ModelSim', 'FSM / Pipelining', 'APB3 / UART', 'Tang Nano 9K FPGA'],
+    },
+    {
+      group: 'VLSI & IC Flow',
+      tone: 'cyan',
+      items: ['Synopsys Custom Compiler', 'HSPICE', 'StarRC', 'DRC / LVS', 'Parasitic Extraction', 'Post-Layout Sim'],
+    },
+    {
+      group: 'Embedded & Edge IoT',
+      tone: 'amber',
+      items: ['C / C++', 'STM32F407 / CubeIDE / HAL', 'FreeRTOS Coursework', 'ESP32 / Arduino', 'ADC / UART / I2C / SPI / PWM', 'MPU6050 / ADS1115'],
+    },
+    {
+      group: 'Software, Web & Tooling',
+      tone: 'violet',
+      items: ['Python', 'TypeScript / React / Vite', 'FastAPI / SQLite / MQTT', 'Git / Linux', 'PyQt5 / D3D11 Read-Only', 'LaTeX'],
+    },
+  ],
+};
+
+const PROJECTS = [
+  {
+    id: 'pm25-fpga',
+    category: 'rtl',
+    tabTarget: 'pm25',
+    badge: 'FPGA IP · UIT 2026',
+    tone: 'emerald',
+    period: '2026',
+    title: 'PM2.5 Adaptive-Bias FPGA IP Core',
+    stack: ['Verilog', 'Tang Nano 9K', 'APB3', 'UART 8N1', 'Python Golden Model'],
+    summary: {
+      vi: 'Lõi RTL không phụ thuộc bus hiệu chỉnh độ lệch PM2.5 bằng số nguyên x16 (α = 1/8) từ nền CAMS + cảm biến PurpleAir qua QC hai tầng, triển khai thực trên Tang Nano 9K.',
+      en: 'Bus-independent RTL core correcting CAMS PM2.5 baseline via x16 integer adaptive bias (α = 1/8) and two-tier PurpleAir QC, validated physically on Tang Nano 9K.',
+    },
+    metrics: ['MAE 15.89 → 4.73 µg/m³', '140/140 UART 0 mismatch', '6% LUTs (490/8,640) · 58.7 MHz'],
+    details: {
+      vi: 'Gồm 4 tầng kiểm chứng: Python model (96 test), RTL bit-exact (18 vector / 941 mẫu), APB3 RTL (89 giao dịch / 325 phép kiểm), và UART vật lý trên GW1NR-LV9QN88PC6/I5. Dual-EMA & pre-update causal bias giúp chống nhảy cảnh báo.',
+      en: 'Four-tier verification: Python model (96 tests), bit-exact RTL (18 vectors / 941 samples), APB3 RTL (89 transactions / 325 checks), and physical UART on Tang Nano 9K.',
+    },
+  },
+  {
+    id: 'smartt',
+    category: 'embedded',
+    tabTarget: 'smartt',
+    badge: 'Bách Khoa Innovation 2026',
+    tone: 'cyan',
+    period: '2026 · Round 2',
+    title: 'SmartT Fuel Monitoring & Fleet Telemetry',
+    stack: ['ESP32', 'ADS1115', 'React / TanStack', 'Python / SQLite', 'OLED'],
+    summary: {
+      vi: 'Nguyên mẫu giám sát nhiên liệu & hành trình đội xe (Team BKUIT): kết hợp phần cứng ESP32/ADS1115, lọc Median+EMA chống sóng sánh và web operations console.',
+      en: 'Fleet fuel-monitoring prototype (Team BKUIT): combines ESP32/ADS1115 acquisition, Median+EMA anti-slosh filtering, event classification, and React operations dashboard.',
+    },
+    metrics: ['4 Signals Read Together', 'Read → Stabilize → Classify → Review', '4 Active Surfaces'],
+    details: {
+      vi: 'Kiến trúc 4 lớp gồm Firmware ESP32 (SmartT_Core_Demo), Telemetry API Python/SQLite (/api/health, /api/latest, /api/history, /api/events), Public Website (apps/website) và Fleet Dashboard (apps/dashboard).',
+      en: 'Four-surface architecture spanning ESP32 firmware, local Python/SQLite telemetry server, public product site, and fleet operations dashboard.',
+    },
+  },
+  {
+    id: 'vibration',
+    category: 'embedded',
+    tabTarget: 'vibration',
+    badge: 'CE339 N06 · Edge IoT',
+    tone: 'amber',
+    period: '2026',
+    title: 'Edge Vibration & FFT Monitor',
+    stack: ['ESP32', 'MPU6050', 'MQTT', 'FastAPI / SQLite', 'FFT 20-30 / 45-55 Hz'],
+    summary: {
+      vi: 'Giám sát rung động quạt/động cơ với MPU6050 ở 1 kHz, trích xuất RMS, Absolute Peak, Crest Factor và năng lượng phổ FFT qua MQTT về FastAPI dashboard.',
+      en: 'Motor/fan vibration monitoring using ESP32 + MPU6050 at 1 kHz, computing RMS, peak, crest factor, and 20–30 / 45–55 Hz FFT bands over MQTT to a FastAPI dashboard.',
+    },
+    metrics: ['Schema v2 Telemetry', '25 Python Integration Tests', 'Wokwi + Host-Compiled Checks'],
+    details: {
+      vi: 'Hợp đồng giao tiếp ce339/N06/e2/esp32-01 (/telemetry, /status Last Will, /cmd có ID & TTL 15s, /ack). Hỗ trợ mô phỏng Normal, Imbalance, Loose Mounting và chẩn đoán cây quyết định.',
+      en: 'Structured MQTT contract with command IDs, expiry, and duplicate-result caching, plus synthetic Normal/Imbalance/Loose Mounting fault simulation.',
+    },
+  },
+  {
+    id: 'rv32i',
+    category: 'rtl',
+    tabTarget: 'silicon',
+    badge: 'CE213 · Digital RTL',
+    tone: 'emerald',
+    period: 'Feb–Jun 2026',
+    title: 'RISC-V RV32I 5-Stage Pipelined Processor',
+    stack: ['Verilog', 'Intel Quartus', 'ModelSim', 'Forwarding', 'Hazard Unit'],
+    summary: {
+      vi: 'Đồng phát triển CPU RISC-V RV32I 5 tầng pipeline (IF/ID/EX/MEM/WB) hỗ trợ forwarding EX/MEM & MEM/WB, load-use stall và điều hướng branch/jump.',
+      en: 'Co-developed 5-stage RV32I processor with EX/MEM & MEM/WB forwarding, load-use hazard stalling, and branch/jump redirect verified in Quartus & ModelSim.',
+    },
+    metrics: ['5-Stage Pipeline', 'Forwarding & Load-Use Stall', 'Directed Testbenches'],
+    details: {
+      vi: 'Kiểm chứng từng khối LSU, Control Unit, Forwarding/Hazard logic và hành vi bộ nhớ bằng testbench trong ModelSim.',
+      en: 'Verified LSU, control, forwarding/hazard logic, and memory behavior with dedicated ModelSim testbenches.',
+    },
+  },
+  {
+    id: 'moesi',
+    category: 'rtl',
+    tabTarget: 'silicon',
+    badge: 'CE206 · Cache Coherence',
+    tone: 'cyan',
+    period: '2026',
+    title: 'MOESI Directory-Based Cache Controller',
+    stack: ['Verilog-2001', 'Python Golden Model', 'ModelSim', 'Scalable N=2..16'],
+    summary: {
+      vi: 'Bộ điều khiển cache coherence dựa trên thư mục (trạng thái cache I/E/M/S/O và directory UN/SH/EX) tham số hóa theo N core cùng scoreboard co-simulation Python ↔ RTL.',
+      en: 'Parameterized N-core directory-based MOESI cache coherence controller (I/E/M/S/O & UN/SH/EX) with Python reference model co-simulation.',
+    },
+    metrics: ['319 Checks / 0 Errors', 'N = 2 / 4 / 8 / 16 Smoke Tested', 'Round-Robin Arbiter'],
+    details: {
+      vi: 'Gồm directory_table.v, request_arbiter.v, directory_controller.v, cache_agent.v và bộ regression.py đối chiếu từng transaction với golden model.',
+      en: 'Includes directory table, round-robin arbiter, coherence FSM, snoop cache agent, and multi-seed Python co-simulation scoreboard.',
+    },
+  },
+  {
+    id: 'wildrift',
+    category: 'web',
+    tabTarget: 'wildrift',
+    badge: 'Web App · Patch 7.3f',
+    tone: 'rose',
+    period: 'Nov 2026',
+    title: 'Wild Rift Meta & DPS Lab',
+    stack: ['React 19', 'TypeScript', 'Tailwind v4', 'Recharts', 'CN API Sync'],
+    summary: {
+      vi: 'Ứng dụng nghiên cứu Meta Liên Minh Tốc Chiến Patch 7.3f: đồng bộ dữ liệu Server Trung Quốc (143 tướng), 16 cặp Botlane, biểu đồ Clear Rừng và phòng giả lập DPS.',
+      en: 'Deep tactical analytics web app for Wild Rift Patch 7.3f featuring CN live rankings (143 champs), 16 botlane combos, jungle clear benchmarks, and DPS comparison engine.',
+    },
+    metrics: ['Crit 200%/230% · AS Cap 3.00/s', '16 Botlane & 9 Jungle Routes', '2v2 Draft Counter Lab'],
+    details: {
+      vi: 'Được nâng cấp và tích hợp trực tiếp phiên bản tương tác vào greenyb.cv gồm máy tính DPS theo cấp độ 1–15, so sánh Build A vs Build B và tra cứu bài dị.',
+      en: 'Integrated into greenyb.cv with an interactive Level 1–15 DPS calculator, Build A vs B power-spike curves, and off-meta duo/jungle reference.',
+    },
+  },
+  {
+    id: 'fp16-vlsi-iss',
+    category: 'rtl',
+    tabTarget: 'silicon',
+    badge: 'CE118 · CE201 · CE222',
+    tone: 'violet',
+    period: 'Dec 2025 – Jun 2026',
+    title: 'FP16 FPU, CMOS Cell Flow & RISC-V ISS',
+    stack: ['Synopsys Custom Compiler', 'HSPICE', 'StarRC', 'Verilog', 'Python'],
+    summary: {
+      vi: 'Tổ hợp 3 đồ án nền tảng phần cứng: FPU FP16 (Verilog/BDF), quy trình thiết kế cell CMOS (schematic, layout, DRC/LVS, StarRC, HSPICE) và bộ Assembler/Cache/ISS Python.',
+      en: 'Foundational hardware trio: FP16 arithmetic unit (Verilog/BDF), full CMOS cell layout/DRC/LVS/extraction flow, and Python two-pass RV32I assembler, cache sim & ISS.',
+    },
+    metrics: ['Project 1: 9.0/10', 'Digital IC Design: 8.8/10', 'Post-Layout RC Extracted'],
+    details: {
+      vi: 'Bao gồm phân tích I-V NMOS/PMOS, VTC inverter, trễ lan truyền D-latch/DFF (Lab 3 CE222) và mô phỏng L1 tách biệt / L2 hợp nhất write-back.',
+      en: 'Covers NMOS/PMOS characterization, inverter VTC, D-latch/DFF propagation delays, and split L1 / unified L2 cache eviction modeling.',
+    },
+  },
+  {
+    id: 'power-monitor',
+    category: 'embedded',
+    tabTarget: 'hub',
+    badge: 'CE224 · STM32 + ESP32',
+    tone: 'amber',
+    period: 'Nov 2025 – Jan 2026',
+    title: 'Dual-MCU Power Monitoring System',
+    stack: ['STM32F407', 'ESP32', 'ZMPT101B / SCT013', 'I2C OLED', 'Watchdog'],
+    summary: {
+      vi: 'Hệ thống đo điện áp/dòng điện xoay chiều dùng STM32F407 + ESP32: hiệu chuẩn ADC, tính RMS, truyền UART liên MCU, hiển thị SSD1306 OLED và bảo vệ quá tải SSR.',
+      en: 'STM32F407 + ESP32 AC power monitor with ZMPT101B/SCT013 sensing, ADC offset calibration, RMS math, MCU UART protocol, SSD1306 OLED, and SSR overload protection.',
+    },
+    metrics: ['ADC Calibration & RMS', 'SSR Overload Protection', 'Watchdog Recovery'],
+    details: {
+      vi: 'Đồ án môn Thiết kế Hệ thống Nhúng (CE224), bổ sung xử lý lỗi khung truyền UART và phục hồi watchdog khi hoạt động liên tục.',
+      en: 'Embedded System Design (CE224) project implementing robust UART frame error recovery and watchdog supervision.',
+    },
+  },
+  {
+    id: 'core-keeper-tools',
+    category: 'web',
+    tabTarget: 'silicon',
+    badge: 'Python · PyQt5 · D3D11',
+    tone: 'cyan',
+    period: 'Nov 2026',
+    title: 'Core Keeper v1.3 Editor & World Map Viewer',
+    stack: ['Python 3.13', 'PyQt5', 'Brotli', 'D3D11 Compute Shader', 'C# Launcher'],
+    summary: {
+      vi: 'Công cụ chỉnh sửa file save Core Keeper v1.3 an toàn offline: hỗ trợ 130 ô đồ, 1,927 vật phẩm, đồng bộ cache thế giới, backup nguyên tử và dựng bản đồ 100% từ GPU shader.',
+      en: 'Offline lossless save editor for Core Keeper v1.3 featuring 130 inventory slots, 1,927 items, atomic backups, and 100% world map rendering via Brotli + D3D11 compute shader.',
+    },
+    metrics: ['1,927 Items Cataloged', 'Atomic Backup + Process Guard', '100% World Map Decode'],
+    details: {
+      vi: 'Kèm hệ sinh thái dự án khác: giao diện TMĐT IE106 (8.5/10), phân đoạn làn đường UIT Car Racing (DeepLab), tối ưu TPS server Minecraft AntarchyCraft.',
+      en: 'Paired with IE106 storefront UI analysis (8.5/10), UIT Car Racing DeepLab segmentation, and Minecraft AntarchyCraft TPS optimization notes.',
+    },
+  },
+];
+
+// PM2.5 Verified Benchmark Table from TOM_TAT_NHANH_BAO_CAO_PM25.md
+const PM25_S_TABLE = [
+  { s: 2, alpha: '1/4', mae: 4.2633, rmse: 6.0729, std: 71.23, note: 'Nhạy cao, trạng thái biến động mạnh hơn' },
+  { s: 3, alpha: '1/8', mae: 4.7259, rmse: 6.7801, std: 51.75, note: 'Cấu hình chốt trên Tang Nano 9K (cân bằng nhất)' },
+  { s: 4, alpha: '1/16', mae: 4.9440, rmse: 7.1817, std: 36.46, note: 'Mượt hơn, bám chậm hơn khi đổi mùa/hướng gió' },
+  { s: 5, alpha: '1/32', mae: 5.3190, rmse: 7.4608, std: 26.64, note: 'Bám chậm, phù hợp nền ổn định dài' },
+  { s: 6, alpha: '1/64', mae: 6.0211, rmse: 7.9180, std: 18.63, note: 'Rất chậm, gần với CAMS gốc (MAE 15.8884)' },
+];
+
+const PM25_APB_REGS = [
+  { addr: '0x00', name: 'IP_ID', access: 'RO', desc: '0x504D3235 ("PM25") — Định danh IP lõi PM2.5' },
+  { addr: '0x04', name: 'VERSION', access: 'RO', desc: '0x00010000 — Phiên bản phần cứng v1.0.0' },
+  { addr: '0x08', name: 'CONTROL', access: 'RW/CMD', desc: 'bit0 PROCESS (tự xóa), bit1 SAMPLE_VALID, bit2 QC_OK' },
+  { addr: '0x0C', name: 'CAMS_PM25_X16', access: 'RW', desc: 'Giá trị nền CAMS đã quy đổi số nguyên có dấu x16' },
+  { addr: '0x10', name: 'PA_PM25_X16', access: 'RW', desc: 'Giá trị cảm biến PurpleAir quy đổi x16 (0.0625 µg/m³)' },
+  { addr: '0x14', name: 'HOUR', access: 'RW', desc: '5 bit thấp biểu diễn giờ trong ngày (0..23)' },
+  { addr: '0x18', name: 'STATUS', access: 'RO', desc: '[0] BUSY, [1] DONE, [2] VALID, [3] ACCEPTED, [4] ALERT, [7:5] LEVEL' },
+  { addr: '0x1C', name: 'PM25_RESULT_X16', access: 'RO', desc: 'Đầu ra sau hiệu chỉnh pF[t] = sat(pC[t] + b[t])' },
+  { addr: '0x20', name: 'BIAS_STATE_X16', access: 'RO', desc: 'Độ lệch b[t+1] sau khi thực thi lệnh PROCESS' },
+  { addr: '0x24', name: 'CONFIG', access: 'RO', desc: '0x1003 — alpha_shift S=3 (1/8) + scale x16' },
+];
+
+// Wild Rift Patch 7.3f Condensed Verified Data
+const WR_BOT_COMBOS = [
+  {
+    id: 'seraphine_sona',
+    name: 'Seraphine + Sona',
+    tier: 'S+',
+    wr: 55.1,
+    tag: 'Bài Dị · Phép Kép 7.3',
+    items73: 'Echoes of Helia + Vương Miện Khúc Ca (Diadem of Songs)',
+    why: 'Cộng hưởng hồi máu/lá chắn kép: Sona kích nhạc liên tục giúp Echoes of Helia + Diadem hồi phục vô tận và W của Seraphine luôn kích hoạt lớp khiên/hồi máu cường hóa.',
+    combo: 'Sona R Khúc Cao Trào → Seraphine R Khúc Ca Lan Tỏa + E trói cứng 2.5s.',
+  },
+  {
+    id: 'jarvan_swain',
+    name: 'Jarvan IV + Swain',
+    tier: 'S+',
+    wr: 54.4,
+    tag: 'Bài Dị · Đấu Sĩ Bắt Chết',
+    items73: 'Nhật Thực / Trượng Trường Sinh + Đồng Hồ Cát Zhonya (đồ riêng)',
+    why: 'Jarvan hất tung E-Q ở Lv2 là Swain kéo Nội tại + E trói ngay lập tức. Từ Lv5, Đại Địa Chấn (R) nhốt cả 2 địch bên trong Bão Quạ (R) của Swain.',
+    combo: 'Jarvan E-Q hất tung → Swain W-E kéo ngược → Jarvan R nhốt lồng + Swain R.',
+  },
+  {
+    id: 'nilah_senna',
+    name: 'Nilah + Senna',
+    tier: 'S+',
+    wr: 54.2,
+    tag: 'Bài Dị · Nhường Lính Sương',
+    items73: 'Nỏ Tử Thủ + Vô Cực Kiếm (230%) / Senna Liềm Ma',
+    why: 'Nội tại Nilah khuếch đại XP & hồi máu/khiên từ Senna. Senna không ăn lính tích Sương Đen cực nhanh còn Nilah ăn trọn 100% lính đạt ngưỡng 2 món siêu sớm.',
+    combo: 'Senna W trói từ xa → Nilah E lướt vào mục tiêu + R gom 2 người + W né đòn.',
+  },
+  {
+    id: 'lucian_galio',
+    name: 'Lucian + Galio',
+    tier: 'S+',
+    wr: 53.9,
+    tag: 'Bài Dị · Giao Hàng Siêu Hùng',
+    items73: 'Yun Tal Wildarrows + Lưỡi Hái + Vô Cực Kiếm (230%)',
+    why: 'Galio đạt 51.38% WR Hỗ Trợ CN; W khiêu khích + E hất tung khóa 2.25s cho Lucian xả trọn Thanh Trừng. Lv5 Galio R bọc khiên phép lên đầu Lucian đang lướt E.',
+    combo: 'Lv2: Galio E-W → Lucian E-AA(2)-Q-AA(2) | Lv5: Galio R lên Lucian → E lướt vào giữa đội hình địch.',
+  },
+  {
+    id: 'caitlyn_zilean',
+    name: 'Caitlyn + Zilean',
+    tier: 'S',
+    wr: 53.9,
+    tag: 'Bài Dị · Bom Kép + Bẫy',
+    items73: 'Kính Ngắm Hexoptics C44 + Đại Bác Liên Thanh',
+    why: 'Zilean ném 2 Bom (Q-W-Q) làm choáng 1.5s giúp Caitlyn đặt Bẫy Yordle (W) trúng 100% dưới chân địch, nối chuỗi Thiện Xạ + Đạn Xuyên Táo tầm siêu xa.',
+    combo: 'Zilean E làm chậm → Q-W-Q choáng → Caitlyn đặt W dưới chân + Headshot + Q.',
+  },
+  {
+    id: 'lucian_braum',
+    name: 'Lucian + Braum',
+    tier: 'S+',
+    wr: 53.3,
+    tag: 'Meta Chuẩn · Kích Choáng 0.8s',
+    items73: 'Yun Tal + Lưỡi Hái / Braum Băng Giáp + Dây Chuyền Iron Solari',
+    why: 'Braum 53.34% WR Cao Thủ+ CN: Q Đánh Ngất Ngư + Nội tại Đánh Đòn Phủ Đầu cộng dồn siêu nhanh nhờ 2 phát bắn kép của Lucian (chỉ 0.8s là nổ choáng!).',
+    combo: 'Braum Q làm chậm → W nhảy lên lính → Lucian E-AA(2)-Q-AA(2) nổ choáng ngay lập tức.',
+  },
+];
+
+const WR_JUNGLE_CLEAR = [
+  { id: 'brand', name: 'Brand (Bài dị)', clear: '1:18', sec: 78, hp: 82, wr: 53.1, note: 'Nội tại Bỏng nhân 220%+ lên quái, đốt rồi bỏ đi bãi kế.' },
+  { id: 'nidalee', name: 'Nidalee', clear: '1:19', sec: 79, hp: 85, wr: 53.6, note: 'Đặt 3 bẫy trước 0:20, Vồ qua tường + Q Báo kết liễu.' },
+  { id: 'vi', name: 'Vi', clear: '1:20', sec: 80, hp: 88, wr: 52.4, note: 'Giáp ảo Nội tại + phá giáp W dọn 6 bãi gần như đầy máu.' },
+  { id: 'nautilus', name: 'Nautilus', clear: '1:21', sec: 81, hp: 90, wr: 52.8, note: 'W tạo khiên + E sóng thủy triều dọn chim/sói cực gọn.' },
+  { id: 'shyvana', name: 'Shyvana', clear: '1:22', sec: 82, hp: 84, wr: 52.9, note: 'W vòng lửa + E tăng sát thương ăn Rồng/Cua cực lẹ.' },
+  { id: 'khazix', name: 'Kha’Zix', clear: '1:23', sec: 83, hp: 81, wr: 51.9, note: 'Cô lập Q + W hồi máu giữ thế chủ động tranh Cua 1:25.' },
+  { id: 'shen', name: 'Shen (Bài dị CN)', clear: '1:24', sec: 84, hp: 91, wr: 55.2, note: '55.20% WR Cao Thủ+ CN — Q Kiếm Hồn % máu + R cứu toàn bản đồ.' },
+  { id: 'rammus', name: 'Rammus (Top WR CN)', clear: '1:25', sec: 85, hp: 89, wr: 56.1, note: '56.10% WR Cao Thủ+ CN — Khắc chế cứng meta Crit 200% & AS 3.00/s.' },
+];
+
+const WR_CHAMPIONS = {
+  lucian: {
+    name: 'Lucian',
+    role: 'Xạ Thủ / Đường Giữa',
+    dmgType: 'AD',
+    baseAd: 64, adPerLvl: 3.1, baseAs: 0.72, asPerLvl: 0.032,
+    buildA: { name: 'Yun Tal + Lưỡi Hái + Vô Cực (Crit 230%)', ad: 215, asPct: 75, critPct: 100, critBonus: 0.30, arPenPct: 0.35, flatPen: 0, onHit: 0, ap: 0, sheenAd: 1.0, keystone: 'Empowerment' },
+    buildB: { name: 'Sát Lực + Gươm Vô Danh (Đè Sớm)', ad: 205, asPct: 55, critPct: 50, critBonus: 0.30, arPenPct: 0.30, flatPen: 12, onHit: 38, ap: 0, sheenAd: 0, keystone: 'Conqueror' },
+  },
+  twitch: {
+    name: 'Twitch (Rework 7.3)',
+    role: 'Xạ Thủ · Trần AS 3.00/s',
+    dmgType: 'AD',
+    baseAd: 59, adPerLvl: 3.0, baseAs: 0.74, asPerLvl: 0.038,
+    buildA: { name: 'Yun Tal + Cuồng Cung + Vô Cực (AS 3.00/s)', ad: 185, asPct: 155, critPct: 100, critBonus: 0.30, arPenPct: 0.35, flatPen: 0, onHit: 25, ap: 0, sheenAd: 0, keystone: 'Lethal Tempo' },
+    buildB: { name: 'On-Hit Bào Tank (Gươm Vô Danh + Terminus)', ad: 135, asPct: 165, critPct: 25, critBonus: 0, arPenPct: 0.30, flatPen: 0, onHit: 105, ap: 0, sheenAd: 0, keystone: 'Lethal Tempo' },
+  },
+  smolder: {
+    name: 'Smolder',
+    role: 'Xạ Thủ Hypercarry (53.07% WR)',
+    dmgType: 'AD',
+    baseAd: 60, adPerLvl: 3.1, baseAs: 0.69, asPerLvl: 0.03,
+    buildA: { name: 'Lưỡi Hái + Tam Hợp + Vô Cực (230%)', ad: 200, asPct: 65, critPct: 75, critBonus: 0.30, arPenPct: 0.30, flatPen: 0, onHit: 20, ap: 0, sheenAd: 2.0, keystone: 'Fleet Footwork' },
+    buildB: { name: 'Muramana + Tam Hợp + Súng Hải Tặc', ad: 225, asPct: 45, critPct: 50, critBonus: 0, arPenPct: 0.30, flatPen: 12, onHit: 52, ap: 0, sheenAd: 2.0, keystone: 'First Strike' },
+  },
+  nasus_mid: {
+    name: 'Nasus Mid (Bài Dị)',
+    role: 'Đường Giữa · Q-Stack / E-Burn',
+    dmgType: 'AD',
+    baseAd: 67, adPerLvl: 3.6, baseAs: 0.68, asPerLvl: 0.025,
+    buildA: { name: 'Q-Stack Tam Hợp + Búa Sát Thần + Tank', ad: 115, asPct: 45, critPct: 0, critBonus: 0, arPenPct: 0, flatPen: 0, onHit: 95, ap: 0, sheenAd: 2.0, keystone: 'Fleet Footwork' },
+    buildB: { name: 'Dị Q-Crit 230% (Lưỡi Hái + Vô Cực + Giáo Thiên Ly)', ad: 180, asPct: 20, critPct: 50, critBonus: 0.30, arPenPct: 0.18, flatPen: 0, onHit: 60, ap: 0, sheenAd: 1.0, keystone: 'Phase Rush' },
+  },
+  brand: {
+    name: 'Brand (Rừng 1:18)',
+    role: 'Pháp Sư Rừng Dị · Đốt % Máu',
+    dmgType: 'AP',
+    baseAd: 56, adPerLvl: 2.5, baseAs: 0.65, asPerLvl: 0.02,
+    buildA: { name: 'Rylai + Mặt Nạ Đọa Đày + Quả Cầu Vô Cực', ad: 0, asPct: 0, critPct: 0, critBonus: 0, arPenPct: 0, flatPen: 15, onHit: 0, ap: 365, sheenAd: 0, burnPct: 0.025, keystone: 'Phase Rush' },
+    buildB: { name: 'Vọng Âm + Mũ Phù Thủy + Cryptbloom (Dồn Sốc)', ad: 0, asPct: 0, critPct: 0, critBonus: 0, arPenPct: 0, flatPen: 15, onHit: 0, ap: 510, sheenAd: 0, burnPct: 0.015, keystone: 'First Strike' },
+  },
+};
+
+const WR_TARGETS = {
+  squishy: { label: 'Xạ Thủ / Pháp Sư (2050 HP · 82 AR · 52 MR)', hp: 2050, armor: 82, mr: 52 },
+  bruiser: { label: 'Đấu Sĩ Cân Bằng (2950 HP · 135 AR · 88 MR)', hp: 2950, armor: 135, mr: 88 },
+  tank: { label: 'Đỡ Đòn Khổng Thần (4300 HP · 240 AR · 145 MR)', hp: 4300, armor: 240, mr: 145 },
+};
+
+function getThemeColors() {
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  return {
+    grid: light ? 'rgba(15, 45, 34, 0.09)' : 'rgba(148, 198, 173, 0.10)',
+    axis: light ? '#466155' : '#8aa599',
+    text: light ? '#0c1914' : '#ebf5ef',
+    bgPanel: light ? 'rgba(255,255,255,0.85)' : 'rgba(6, 11, 14, 0.82)',
+    emerald: light ? '#059669' : '#34d399',
+    cyan: light ? '#0284c7' : '#38bdf8',
+    amber: light ? '#d97706' : '#fbbf24',
+    rose: light ? '#e11d48' : '#fb7185',
+    violet: light ? '#7c3aed' : '#a78bfa',
+  };
+}
+
+function setupCanvas(canvas) {
+  if (!canvas) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(320, Math.floor(rect.width || canvas.clientWidth || 720));
+  const h = Math.max(220, Math.floor(rect.height || 290));
+  if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+// =========================================================================
+// 1. PM2.5 FPGA Dual-EMA & x16 Pre-Update Bias Simulator
+// =========================================================================
+function runPm25Sim(scenario, shiftS, qcGateEnabled) {
+  const n = 42;
+  const cams = [];
+  const purple = [];
+  const qcOk = [];
+  const sma = [];
+  const emaFast = [];
+  const emaSlow = [];
+  const fused = [];
+  const biasHist = [];
+  const alerts = [];
+
+  let bX16 = 0; // integer x16 bias
+  let fFast = 18;
+  let fSlow = 18;
+  let alertOn = false;
+  const win = [];
+
+  for (let t = 0; t < n; t++) {
+    let cVal = 16 + Math.sin(t * 0.25) * 2.5;
+    let pVal = cVal + 12 + Math.sin(t * 0.31) * 2;
+    let isQcGood = true;
+
+    if (scenario === 'spike') {
+      if (t >= 14 && t <= 24) pVal += 42 * Math.exp(-Math.pow((t - 18) / 3.5, 2));
+      if (t >= 16 && t <= 22) cVal += 10;
+    } else if (scenario === 'qc_fail') {
+      if (t >= 12 && t <= 20) pVal += 24;
+      if (t >= 22 && t <= 29) {
+        pVal = 145; // spike sensor artifact failing A/B check
+        isQcGood = !qcGateEnabled;
+      }
+    } else if (scenario === 'hysteresis') {
+      if (t >= 8 && t <= 27) pVal = 36 + Math.sin(t * 0.9) * 5;
+      else pVal = 24 + Math.sin(t * 0.5) * 2;
+    } else {
+      // 415h style drift benchmark
+      pVal = 22 + 18 * Math.sin(t * 0.16) + (t > 18 ? 14 : 0);
+      cVal = 14 + 5 * Math.sin(t * 0.14);
+    }
+
+    cams.push(cVal);
+    purple.push(pVal);
+    qcOk.push(isQcGood);
+
+    // Causal pre-update fusion in x16 integer arithmetic
+    const pCX16 = Math.round(cVal * 16);
+    const pPX16 = Math.round(pVal * 16);
+    const pFX16 = Math.max(0, Math.min(8000, pCX16 + bX16));
+    const fusedVal = pFX16 / 16;
+    fused.push(fusedVal);
+    biasHist.push(bX16 / 16);
+
+    // Hysteresis threshold (566 x16 = 35.375, 512 x16 = 32.0)
+    if (pFX16 >= 566) alertOn = true;
+    else if (pFX16 <= 512) alertOn = false;
+    alerts.push(alertOn);
+
+    // Post-output bias update: b[t+1] = b[t] + ((d[t] - b[t]) >> S)
+    if (isQcGood) {
+      const dX16 = pPX16 - pCX16;
+      const err = dX16 - bX16;
+      bX16 = Math.max(-2048, Math.min(2048, bX16 + (err >> shiftS)));
+    }
+
+    // SMA(5) & Dual EMA comparison on PurpleAir
+    win.push(pVal);
+    if (win.length > 5) win.shift();
+    sma.push(win.reduce((a, b) => a + b, 0) / win.length);
+    fFast = t === 0 ? pVal : 0.45 * pVal + 0.55 * fFast;
+    fSlow = t === 0 ? pVal : 0.10 * pVal + 0.90 * fSlow;
+    emaFast.push(fFast);
+    emaSlow.push(fSlow);
+  }
+
+  return { cams, purple, qcOk, sma, emaFast, emaSlow, fused, biasHist, alerts };
+}
+
+function drawPm25Chart(canvas, sim, mode) {
+  const sc = setupCanvas(canvas);
+  if (!sc) return;
+  const { ctx, w, h } = sc;
+  const c = getThemeColors();
+  const pad = { l: 48, r: 16, t: 20, b: 28 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  const allVals = mode === 'dual_ema'
+    ? [...sim.purple, ...sim.sma, ...sim.emaFast, ...sim.emaSlow]
+    : [...sim.cams, ...sim.purple, ...sim.fused];
+  const maxV = Math.max(60, Math.ceil(Math.max(...allVals) * 1.12));
+
+  const xAt = (i) => pad.l + (i / (sim.cams.length - 1)) * pw;
+  const yAt = (v) => pad.t + ph - (v / maxV) * ph;
+
+  // Grid & Alert threshold band (35.375 / 32)
+  ctx.strokeStyle = c.grid;
+  ctx.lineWidth = 1;
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.fillStyle = c.axis;
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxV * i) / 4;
+    const y = yAt(val);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(w - pad.r, y);
+    ctx.stroke();
+    ctx.fillText(val.toFixed(0), 8, y + 4);
+  }
+
+  // Threshold 35.375 dashed line
+  const yWarn = yAt(35.375);
+  ctx.save();
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = c.amber;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, yWarn);
+  ctx.lineTo(w - pad.r, yWarn);
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = c.amber;
+  ctx.fillText('Alert >= 35.4 ug/m3', pad.l + 6, yWarn - 5);
+
+  const drawLine = (arr, color, width = 2.4, dashed = false) => {
+    ctx.save();
+    if (dashed) ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    arr.forEach((v, i) => {
+      const x = xAt(i);
+      const y = yAt(v);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  if (mode === 'dual_ema') {
+    drawLine(sim.purple, c.rose, 2, true);
+    drawLine(sim.sma, c.amber, 2.2);
+    drawLine(sim.emaFast, c.emerald, 2.6);
+    drawLine(sim.emaSlow, c.cyan, 2.4);
+  } else {
+    drawLine(sim.cams, c.axis, 2, true);
+    drawLine(sim.purple, c.rose, 1.8);
+    drawLine(sim.fused, c.emerald, 3.0);
+    // Mark QC fail points
+    sim.qcOk.forEach((ok, i) => {
+      if (!ok) {
+        ctx.fillStyle = c.amber;
+        ctx.beginPath();
+        ctx.arc(xAt(i), yAt(sim.purple[i]), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+  }
+}
+
+// =========================================================================
+// 2. SmartT Fleet Fuel Telemetry Simulator
+// =========================================================================
+function runSmarttSim(scenario) {
+  const n = 40;
+  const rawPct = [];
+  const filteredPct = [];
+  const speed = [];
+  const events = [];
+  let ema = 68;
+  const buf = [];
+
+  for (let t = 0; t < n; t++) {
+    let base = 68 - t * 0.14;
+    let spd = 48 + Math.sin(t * 0.4) * 12;
+    let noise = Math.sin(t * 1.9) * 1.1;
+
+    if (scenario === 'slosh') {
+      noise = Math.sin(t * 2.4) * 5.8 + (t % 7 === 0 ? 6.5 : 0);
+      spd = 55 + Math.cos(t * 0.6) * 18;
+    } else if (scenario === 'refuel') {
+      if (t >= 12 && t <= 16) spd = 0;
+      if (t >= 14) base += Math.min(26, (t - 13) * 8.5);
+    } else if (scenario === 'drop') {
+      if (t >= 15 && t <= 19) spd = 0;
+      if (t >= 17) base -= Math.min(22, (t - 16) * 11);
+    }
+
+    const raw = Math.max(5, Math.min(99, base + noise));
+    rawPct.push(raw);
+    speed.push(Math.max(0, Math.round(spd)));
+
+    // Median(3) + EMA(0.28)
+    buf.push(raw);
+    if (buf.length > 3) buf.shift();
+    const sorted = [...buf].sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    ema = t === 0 ? med : 0.28 * med + 0.72 * ema;
+    filteredPct.push(ema);
+
+    if (t > 2) {
+      const delta = filteredPct[t] - filteredPct[t - 2];
+      if (delta > 6 && speed[t] <= 3) {
+        events.push({ t, type: 'REFUEL', label: 'Nạp nhiên liệu hợp lệ (Xe dừng, mức tăng ổn định)' });
+      } else if (delta < -6 && speed[t] <= 3) {
+        events.push({ t, type: 'ALERT', label: 'Cảnh báo tụt nhiên liệu bất thường khi dừng xe!' });
+      }
+    }
+  }
+
+  return { rawPct, filteredPct, speed, events };
+}
+
+function drawSmarttChart(canvas, sim) {
+  const sc = setupCanvas(canvas);
+  if (!sc) return;
+  const { ctx, w, h } = sc;
+  const c = getThemeColors();
+  const pad = { l: 44, r: 16, t: 18, b: 26 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  const xAt = (i) => pad.l + (i / (sim.rawPct.length - 1)) * pw;
+  const yAt = (v) => pad.t + ph - (v / 100) * ph;
+
+  ctx.strokeStyle = c.grid;
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.fillStyle = c.axis;
+  for (let p = 0; p <= 100; p += 25) {
+    const y = yAt(p);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(w - pad.r, y);
+    ctx.stroke();
+    ctx.fillText(p + '%', 6, y + 4);
+  }
+
+  // Raw noisy line
+  ctx.save();
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = c.amber;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  sim.rawPct.forEach((v, i) => (i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v))));
+  ctx.stroke();
+  ctx.restore();
+
+  // Filtered stabilized curve
+  ctx.strokeStyle = c.cyan;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  sim.filteredPct.forEach((v, i) => (i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v))));
+  ctx.stroke();
+
+  // Event markers
+  sim.events.forEach((ev) => {
+    ctx.fillStyle = ev.type === 'ALERT' ? c.rose : c.emerald;
+    ctx.beginPath();
+    ctx.arc(xAt(ev.t), yAt(sim.filteredPct[ev.t]), 5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+// =========================================================================
+// 3. Edge Vibration Monitor (CE339) Simulator
+// =========================================================================
+function runVibrationSim(mode, phaseOffset, noiseGain) {
+  const N = 128;
+  const samples = [];
+  let sumSq = 0;
+  let absPeak = 0;
+
+  for (let i = 0; i < N; i++) {
+    const t = i / 200; // 200 Hz effective display window
+    let val = Math.sin(2 * Math.PI * 12 * t + phaseOffset) * 0.08;
+    if (mode === 'imbalance') {
+      val += Math.sin(2 * Math.PI * 25 * t + phaseOffset) * 0.55;
+      val += Math.sin(2 * Math.PI * 50 * t + phaseOffset) * 0.12;
+    } else if (mode === 'loose') {
+      val += Math.sin(2 * Math.PI * 25 * t + phaseOffset) * 0.24;
+      val += Math.sin(2 * Math.PI * 50 * t + phaseOffset * 1.4) * 0.62;
+      if (i % 19 === 0) val += 0.45 * Math.cos(phaseOffset + i);
+    }
+    val += Math.sin(i * 1.7 + phaseOffset * 2) * (0.04 * noiseGain);
+    samples.push(val);
+    sumSq += val * val;
+    absPeak = Math.max(absPeak, Math.abs(val));
+  }
+
+  const rms = Math.sqrt(sumSq / N);
+  const crest = rms > 0 ? absPeak / rms : 0;
+
+  // Compute DFT magnitude for bands 20-30 Hz and 45-55 Hz
+  const bands = [];
+  let p1x = 0;
+  let p2x = 0;
+  for (let f = 5; f <= 80; f += 5) {
+    let re = 0;
+    let im = 0;
+    for (let i = 0; i < N; i++) {
+      const ang = (2 * Math.PI * f * i) / 200;
+      re += samples[i] * Math.cos(ang);
+      im -= samples[i] * Math.sin(ang);
+    }
+    const power = (re * re + im * im) / (N * N);
+    bands.push({ f, power });
+    if (f >= 20 && f <= 30) p1x += power;
+    if (f >= 45 && f <= 55) p2x += power;
+  }
+
+  return { samples, rms, absPeak, crest, p1x, p2x, bands };
+}
+
+function drawVibrationChart(canvas, sim, viewMode) {
+  const sc = setupCanvas(canvas);
+  if (!sc) return;
+  const { ctx, w, h } = sc;
+  const c = getThemeColors();
+  const pad = { l: 48, r: 16, t: 18, b: 28 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  ctx.strokeStyle = c.grid;
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.fillStyle = c.axis;
+
+  if (viewMode === 'fft') {
+    const maxP = Math.max(0.05, ...sim.bands.map((b) => b.power)) * 1.15;
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + ph - (i / 4) * ph;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillText(((maxP * i) / 4).toFixed(3), 4, y + 4);
+    }
+    const barW = Math.max(10, pw / sim.bands.length - 6);
+    sim.bands.forEach((b, idx) => {
+      const x = pad.l + idx * (pw / sim.bands.length) + 3;
+      const bh = (b.power / maxP) * ph;
+      const y = pad.t + ph - bh;
+      const inBand = (b.f >= 20 && b.f <= 30) || (b.f >= 45 && b.f <= 55);
+      ctx.fillStyle = b.f >= 45 && b.f <= 55 ? c.rose : b.f >= 20 && b.f <= 30 ? c.amber : c.cyan;
+      ctx.fillRect(x, y, barW, bh);
+      if (inBand || idx % 2 === 0) {
+        ctx.fillStyle = c.axis;
+        ctx.fillText(b.f + 'Hz', x, h - 8);
+      }
+    });
+  } else {
+    const maxA = Math.max(0.8, sim.absPeak * 1.2);
+    const yMid = pad.t + ph / 2;
+    for (let k = -2; k <= 2; k++) {
+      const y = yMid - (k / 2) * (ph / 2);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillText(((maxA * k) / 2).toFixed(2) + 'g', 4, y + 4);
+    }
+    ctx.strokeStyle = c.emerald;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    sim.samples.forEach((v, i) => {
+      const x = pad.l + (i / (sim.samples.length - 1)) * pw;
+      const y = yMid - (v / maxA) * (ph / 2);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+}
+
+// =========================================================================
+// 4. Wild Rift 7.3f DPS Simulator (Crit 200%/230%, AS cap 3.00/s)
+// =========================================================================
+function calcWildRiftDps(champKey, level, targetKey) {
+  const ch = WR_CHAMPIONS[champKey];
+  const tgt = WR_TARGETS[targetKey];
+  if (!ch || !tgt) return null;
+
+  const computeForBuild = (b, lvl) => {
+    const scale = 0.35 + (lvl / 15) * 0.65;
+    const lvlDelta = lvl - 1;
+    const totalAd = ch.baseAd + ch.adPerLvl * lvlDelta + b.ad * scale;
+    const totalAp = (b.ap || 0) * scale;
+    const bonusAsPct = ch.asPerLvl * lvlDelta * 100 + (b.asPct || 0) * scale;
+    const as = Math.min(3.0, ch.baseAs * (1 + bonusAsPct / 100));
+
+    const critChance = Math.min(1, ((b.critPct || 0) * scale) / 100);
+    const critMult = 2.0 + (b.critBonus || 0); // Patch 7.3f base crit 200%
+
+    const effArmor = Math.max(0, tgt.armor * (1 - (b.arPenPct || 0) * scale) - (b.flatPen || 0) * scale);
+    const physMit = 100 / (100 + effArmor);
+    const effMr = Math.max(0, tgt.mr - (ch.dmgType === 'AP' ? (b.flatPen || 0) * scale : 0));
+    const magMit = 100 / (100 + effMr);
+
+    const avgAaRaw = totalAd * (1 + critChance * (critMult - 1));
+    const aaDps = avgAaRaw * as * physMit;
+    const onHitDps = (b.onHit || 0) * scale * as * physMit;
+    const spellDps = (ch.dmgType === 'AP'
+      ? (130 + totalAp * 0.85) * magMit + tgt.hp * (b.burnPct || 0) * scale * magMit
+      : (totalAd * 0.55 + (b.sheenAd || 0) * ch.baseAd * 0.5 * scale) * physMit);
+
+    const total = Math.round(aaDps + onHitDps + spellDps);
+    return {
+      total,
+      as: as.toFixed(2),
+      critPct: Math.round(critChance * 100),
+      critMultPct: Math.round(critMult * 100),
+      ad: Math.round(totalAd),
+      ap: Math.round(totalAp),
+    };
+  };
+
+  const curveA = [];
+  const curveB = [];
+  for (let l = 1; l <= 15; l++) {
+    curveA.push(computeForBuild(ch.buildA, l).total);
+    curveB.push(computeForBuild(ch.buildB, l).total);
+  }
+
+  return {
+    nowA: computeForBuild(ch.buildA, level),
+    nowB: computeForBuild(ch.buildB, level),
+    curveA,
+    curveB,
+  };
+}
+
+function drawWrDpsChart(canvas, sim, level) {
+  const sc = setupCanvas(canvas);
+  if (!sc || !sim) return;
+  const { ctx, w, h } = sc;
+  const c = getThemeColors();
+  const pad = { l: 50, r: 16, t: 18, b: 28 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  const maxDps = Math.max(400, ...sim.curveA, ...sim.curveB) * 1.12;
+  const xAt = (idx) => pad.l + (idx / 14) * pw;
+  const yAt = (v) => pad.t + ph - (v / maxDps) * ph;
+
+  ctx.strokeStyle = c.grid;
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.fillStyle = c.axis;
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxDps * i) / 4;
+    const y = yAt(val);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(w - pad.r, y);
+    ctx.stroke();
+    ctx.fillText(Math.round(val) + '', 6, y + 4);
+  }
+  [1, 5, 9, 13, 15].forEach((lv) => {
+    ctx.fillText('Lv' + lv, xAt(lv - 1) - 10, h - 8);
+  });
+
+  // Current level marker
+  const lx = xAt(level - 1);
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = c.amber;
+  ctx.beginPath();
+  ctx.moveTo(lx, pad.t);
+  ctx.lineTo(lx, pad.t + ph);
+  ctx.stroke();
+  ctx.restore();
+
+  const plot = (arr, color) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    arr.forEach((v, i) => (i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v))));
+    ctx.stroke();
+  };
+  plot(sim.curveA, c.emerald);
+  plot(sim.curveB, c.cyan);
+}
+
+// =========================================================================
+// 5. RISC-V RV32I 5-Stage Pipeline & MOESI State Machine
+// =========================================================================
+const RV32I_PROGRAM = [
+  'LW   x1, 0(x2)',
+  'ADD  x3, x1, x4',
+  'SUB  x5, x3, x6',
+  'SW   x5, 4(x2)',
+  'BEQ  x5, x0, LOOP',
+];
+
+function computePipelineCycle(cycle, forwardingEnabled) {
+  // Trace execution with or without forwarding
+  // With forwarding: 1 load-use stall after LW -> ADD; ADD -> SUB forwards EX/MEM
+  // Without forwarding: 2 stalls after LW->ADD, 2 stalls after ADD->SUB
+  const timeline = [];
+  let pc = 0;
+  const stages = [null, null, null, null, null]; // IF, ID, EX, MEM, WB
+  let note = 'Nhịp xung nhịp bình thường';
+
+  for (let cy = 0; cy <= cycle; cy++) {
+    // Advance MEM -> WB, EX -> MEM
+    stages[4] = stages[3];
+    stages[3] = stages[2];
+
+    const idInst = stages[1];
+    const exInst = stages[2];
+    const memInst = stages[3];
+
+    let stall = false;
+    note = 'Pipeline chạy thông suốt 1 IPC';
+
+    if (idInst === 1 && exInst === 0) {
+      // Load-use hazard: LW x1 followed by ADD x3, x1, x4
+      stall = true;
+      note = 'LOAD-USE HAZARD: Chèn 1 bubble NOP tại EX vì LW x1 chỉ có dữ liệu ở cuối MEM';
+    } else if (!forwardingEnabled && ((idInst === 2 && (exInst === 1 || memInst === 1)) || (idInst === 1 && memInst === 0))) {
+      stall = true;
+      note = 'DATA HAZARD (Tắt Forwarding): Stall chờ kết quả ghi về WB';
+    } else if (forwardingEnabled && exInst === 2 && memInst === 1) {
+      note = 'FORWARDING EX/MEM → EX: Chuyển trực tiếp x3 từ ADD sang SUB (0 stall!)';
+    } else if (forwardingEnabled && exInst === 1 && stages[4] === 0) {
+      note = 'FORWARDING MEM/WB → EX: Chuyển x1 từ LW sang ADD sau 1 chu kỳ stall';
+    }
+
+    if (stall) {
+      stages[2] = 'NOP';
+    } else {
+      stages[2] = stages[1];
+      stages[1] = stages[0];
+      stages[0] = pc < RV32I_PROGRAM.length ? pc++ : null;
+    }
+
+    timeline.push({ cy, stages: [...stages], note, stall });
+  }
+
+  return timeline[timeline.length - 1];
+}
+
+const state = {
+  tab: 'hub',
+  lang: localStorage.getItem('gyb_lang') || 'vi',
+  theme: localStorage.getItem('gyb_theme') || 'dark',
+  projectFilter: 'all',
+  pm25Mode: 'fusion',
+  pm25Scenario: 'qc_fail',
+  pm25ShiftS: 3,
+  pm25QcGate: true,
+  pm25ActiveReg: '0x18',
+  smarttVehicle: 'XE-01 · Thủ Đức',
+  smarttScenario: 'slosh',
+  vibMode: 'imbalance',
+  vibView: 'time',
+  vibRunning: true,
+  vibPhase: 0,
+  vibNoise: 1.0,
+  wrChamp: 'lucian',
+  wrTarget: 'bruiser',
+  wrLevel: 13,
+  rvCycle: 2,
+  rvForwarding: true,
+  moesiCores: ['I', 'I', 'I', 'I'],
+  moesiDir: 'UN',
+  moesiOwner: '-',
+  moesiLog: ['[INIT] Cache line 0x0040: tất cả 4 core ở trạng thái I (Invalid), Directory = UN'],
+};
+
+const I18N = {
+  vi: {
+    navHub: 'Hub & CV',
+    navPm25: 'PM2.5 FPGA',
+    navSmartt: 'SmartT Fleet',
+    navVib: 'Vibration FFT',
+    navWr: 'Wild Rift 7.3f',
+    navSilicon: 'Silicon & Labs',
+    heroBadge: 'greenyb.cv • Kỹ sư Máy tính UIT K23 • Dự kiến 2027',
+    heroTitlePrefix: 'Từ ',
+    heroTitleAccent: 'RTL Silicon đến Edge IoT & Web Labs',
+    heroLead:
+      'Không gian tổng hợp hồ sơ kỹ thuật, các hệ thống phần cứng/nhúng và những ứng dụng web tương tác đã được nâng cấp & hợp nhất từ các dự án của Trần Minh Nhật (GreeenyB).',
+    btnExplore: 'Khám phá Labs tương tác',
+    btnPrintCv: 'Xuất / In Harvard CV',
+    secProjectsEyebrow: 'Dự án & Năng lực đã kiểm chứng',
+    secProjectsTitle: 'Hệ sinh thái công trình phần cứng, nhúng & phần mềm',
+    secCourseEyebrow: 'Nền tảng học thuật UIT',
+    secCourseTitle: 'Bảng điểm chuyên ngành & Kỹ năng cốt lõi',
+  },
+  en: {
+    navHub: 'Hub & CV',
+    navPm25: 'PM2.5 FPGA',
+    navSmartt: 'SmartT Fleet',
+    navVib: 'Vibration FFT',
+    navWr: 'Wild Rift 7.3f',
+    navSilicon: 'Silicon & Labs',
+    heroBadge: 'greenyb.cv • UIT Computer Engineering • Expected 2027',
+    heroTitlePrefix: 'From ',
+    heroTitleAccent: 'RTL Silicon to Edge IoT & Web Labs',
+    heroLead:
+      'Unified interactive engineering portfolio and upgraded project sandboxes built by Trần Minh Nhật (GreeenyB) — spanning Verilog RTL, VLSI, Embedded Firmware, and modern Web tools.',
+    btnExplore: 'Explore Interactive Labs',
+    btnPrintCv: 'Export / Print Harvard CV',
+    secProjectsEyebrow: 'Verified Engineering Portfolio',
+    secProjectsTitle: 'Hardware, Embedded & Software Projects',
+    secCourseEyebrow: 'Academic Foundation · UIT VNU-HCM',
+    secCourseTitle: 'Core Coursework & Technical Stack',
+  },
+};
+
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.vi[key] || key;
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function applyThemeAndLang() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  localStorage.setItem('gyb_theme', state.theme);
+  localStorage.setItem('gyb_lang', state.lang);
+  const themeBtn = document.getElementById('btn-theme');
+  const langBtn = document.getElementById('btn-lang');
+  if (themeBtn) themeBtn.textContent = state.theme === 'dark' ? '☀ Light' : '☾ Dark';
+  if (langBtn) langBtn.textContent = state.lang.toUpperCase();
+}
+
+function switchTab(tabId) {
+  const valid = ['hub', 'pm25', 'smartt', 'vibration', 'wildrift', 'silicon'];
+  state.tab = valid.includes(tabId) ? tabId : 'hub';
+  document.querySelectorAll('.view').forEach((el) => el.classList.remove('active'));
+  const target = document.getElementById('view-' + state.tab);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === state.tab);
+  });
+  if (location.hash !== '#' + state.tab) {
+    history.replaceState(null, '', '#' + state.tab);
+  }
+  renderActiveCharts();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =========================================================================
+// RENDER HUB & CV
+// =========================================================================
+function renderHub() {
+  const el = document.getElementById('view-hub');
+  if (!el) return;
+
+  const filtered = PROJECTS.filter(
+    (p) => state.projectFilter === 'all' || p.category === state.projectFilter
+  );
+
+  el.innerHTML = `
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill"><span class="pulse-dot"></span><span>${esc(t('heroBadge'))}</span></div>
+          <h1>${esc(t('heroTitlePrefix'))}<span class="accent-grad">${esc(t('heroTitleAccent'))}</span></h1>
+          <p class="lead">${esc(t('heroLead'))}</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" data-jump="pm25">⚡ ${esc(t('btnExplore'))}</button>
+            <button class="btn" id="btn-open-print-cv">📄 ${esc(t('btnPrintCv'))}</button>
+            <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub / GreeenyB ↗</a>
+            <a class="btn" href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-row"><span class="spec-key">ENGINEER</span><span class="spec-val">${esc(PROFILE.name)} (${esc(PROFILE.alias)})</span></div>
+          <div class="spec-row"><span class="spec-key">EDUCATION</span><span class="spec-val">UIT — VNU-HCM (2023–2027)</span></div>
+          <div class="spec-row"><span class="spec-key">CUMULATIVE GPA</span><span class="spec-val" style="color:var(--emerald-bright)">${esc(PROFILE.gpa)}</span></div>
+          <div class="spec-row"><span class="spec-key">ENGLISH</span><span class="spec-val">${esc(PROFILE.toeic)}</span></div>
+          <div class="spec-row"><span class="spec-key">FOCUS</span><span class="spec-val">RTL / IC Design · Embedded · Web</span></div>
+          <div class="spec-row"><span class="spec-key">EMAIL</span><span class="spec-val"><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid cols-4" style="margin-top:18px">
+      <div class="kpi-box card-interactive" style="cursor:pointer" data-jump="pm25">
+        <div class="kpi-label">PM2.5 FPGA IP · S=3</div>
+        <div class="kpi-value" style="color:var(--emerald-bright)">140/140</div>
+        <div class="kpi-sub">UART Tang Nano 9K · MAE 15.89 → 4.73</div>
+      </div>
+      <div class="kpi-box card-interactive" style="cursor:pointer" data-jump="smartt">
+        <div class="kpi-label">BÁCH KHOA INNOVATION '26</div>
+        <div class="kpi-value" style="color:var(--cyan)">SmartT</div>
+        <div class="kpi-sub">Round 2 · ESP32 + Telemetry Console</div>
+      </div>
+      <div class="kpi-box card-interactive" style="cursor:pointer" data-jump="silicon">
+        <div class="kpi-label">MOESI CACHE CONTROLLER</div>
+        <div class="kpi-value" style="color:var(--amber)">319 / 0</div>
+        <div class="kpi-sub">Checks / Errors · Scalable N=2..16</div>
+      </div>
+      <div class="kpi-box card-interactive" style="cursor:pointer" data-jump="wildrift">
+        <div class="kpi-label">MERGED INTERACTIVE LABS</div>
+        <div class="kpi-value" style="color:var(--rose)">5 Modules</div>
+        <div class="kpi-sub">PM2.5 · SmartT · FFT · Wild Rift · RV32I</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">${esc(t('secProjectsEyebrow'))}</span>
+        <h2>${esc(t('secProjectsTitle'))}</h2>
+      </div>
+      <div class="pill-tabs">
+        ${[
+          ['all', state.lang === 'vi' ? 'Tất cả (9)' : 'All (9)'],
+          ['rtl', 'RTL & VLSI'],
+          ['embedded', 'Embedded / IoT'],
+          ['web', 'Web & Tools'],
+        ]
+          .map(
+            ([k, lbl]) =>
+              `<button class="pill-btn ${state.projectFilter === k ? 'active' : ''}" data-filter="${k}">${lbl}</button>`
+          )
+          .join('')}
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      ${filtered
+        .map(
+          (p) => `
+        <article class="card card-interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+              <span class="chip chip-${p.tone}">${esc(p.badge)}</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted)">${esc(p.period)}</span>
+            </div>
+            <h3>${esc(p.title)}</h3>
+            <p style="font-size:13.5px">${esc(p.summary[state.lang])}</p>
+            <div class="chip-row">
+              ${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div style="border-top:1px dashed var(--border);padding-top:10px;margin-top:4px;font-size:12px;color:var(--text-soft)">
+              ${p.metrics.map((m) => `<div>• ${esc(m)}</div>`).join('')}
+            </div>
+            <div class="cta-row" style="margin-top:12px">
+              ${
+                p.tabTarget !== 'hub'
+                  ? `<button class="btn btn-primary" style="padding:6px 12px;font-size:12px" data-jump="${p.tabTarget}">Mở Lab trực tiếp →</button>`
+                  : ''
+              }
+              <button class="btn" style="padding:6px 12px;font-size:12px" data-detail="${p.id}">Chi tiết kỹ thuật</button>
+            </div>
+          </div>
+        </article>`
+        )
+        .join('')}
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">${esc(t('secCourseEyebrow'))}</span>
+        <h2>${esc(t('secCourseTitle'))}</h2>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Kỹ năng & Công cụ (Technical Stack)</h3>
+        ${PROFILE.skills
+          .map(
+            (sg) => `
+          <div style="margin-top:12px">
+            <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:6px">${esc(sg.group)}</div>
+            <div class="chip-row" style="margin-top:0">
+              ${sg.items.map((it) => `<span class="chip chip-${sg.tone}">${esc(it)}</span>`).join('')}
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
+      <div class="card">
+        <h3>Điểm nổi bật học phần UIT (GPA ${esc(PROFILE.gpa)})</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Mã</th><th>Học phần</th><th>Điểm / 10</th></tr></thead>
+            <tbody>
+              ${PROFILE.coursework
+                .map(
+                  (c) => `
+                <tr>
+                  <td class="mono" style="color:var(--emerald-bright)">${esc(c.code)}</td>
+                  <td>${esc(c.name)}</td>
+                  <td class="mono" style="font-weight:700">${esc(c.score)}</td>
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.onclick = () => {
+      state.projectFilter = btn.dataset.filter;
+      renderHub();
+    };
+  });
+  el.querySelectorAll('[data-jump]').forEach((btn) => {
+    btn.onclick = () => switchTab(btn.dataset.jump);
+  });
+  el.querySelectorAll('[data-detail]').forEach((btn) => {
+    btn.onclick = () => openProjectDetail(btn.dataset.detail);
+  });
+  const printBtn = document.getElementById('btn-open-print-cv');
+  if (printBtn) printBtn.onclick = () => window.print();
+}
+
+function openProjectDetail(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return;
+  const modal = document.getElementById('detail-modal');
+  const body = document.getElementById('detail-modal-body');
+  if (!modal || !body) return;
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span class="chip chip-${p.tone}">${esc(p.badge)}</span>
+      <button class="icon-btn" id="close-detail">✕ Đóng</button>
+    </div>
+    <h2 style="margin-top:12px">${esc(p.title)}</h2>
+    <p>${esc(p.summary[state.lang])}</p>
+    <div class="terminal" style="margin:12px 0">${esc(p.details[state.lang])}</div>
+    <div class="chip-row">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+    <div style="margin-top:14px">
+      <strong>Verified Metrics & Evidence:</strong>
+      <ul style="margin:6px 0 0 18px;color:var(--text-soft)">
+        ${p.metrics.map((m) => `<li>${esc(m)}</li>`).join('')}
+      </ul>
+    </div>
+    ${
+      p.tabTarget !== 'hub'
+        ? `<div class="cta-row"><button class="btn btn-primary" id="detail-go-lab">Mở Sandbox tương tác →</button></div>`
+        : ''
+    }
+  `;
+  modal.classList.add('open');
+  document.getElementById('close-detail').onclick = () => modal.classList.remove('open');
+  const go = document.getElementById('detail-go-lab');
+  if (go) {
+    go.onclick = () => {
+      modal.classList.remove('open');
+      switchTab(p.tabTarget);
+    };
+  }
+}
+
+// =========================================================================
+// RENDER PM2.5 FPGA & DUAL-EMA LAB
+// =========================================================================
+function renderPm25() {
+  const el = document.getElementById('view-pm25');
+  if (!el) return;
+
+  const activeReg = PM25_APB_REGS.find((r) => r.addr === state.pm25ActiveReg) || PM25_APB_REGS[6];
+  const sim = runPm25Sim(state.pm25Scenario, state.pm25ShiftS, state.pm25QcGate);
+  const lastFused = sim.fused[sim.fused.length - 1];
+  const lastBias = sim.biasHist[sim.biasHist.length - 1];
+  const alertActive = sim.alerts[sim.alerts.length - 1];
+  const rowS = PM25_S_TABLE.find((r) => r.s === state.pm25ShiftS) || PM25_S_TABLE[1];
+
+  el.innerHTML = `
+    <div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-emerald">UIT IC Design Competition 2026</span>
+        <span class="chip chip-cyan">Tang Nano 9K · GW1NR-9</span>
+        <span class="chip chip-amber">Upgraded from sma_ema_dual_ema_analysis.html</span>
+      </div>
+      <h2>PM2.5 Adaptive-Bias FPGA IP & Dual-EMA Lab</h2>
+      <p>Lõi RTL bus-independent hiệu chỉnh nền CAMS bằng độ lệch thích nghi số nguyên x16 (α = 1/2^S) qua cổng QC hai tầng PurpleAir, xuất song song <strong>APB3</strong> (SoC) & <strong>UART 115200</strong> (FPGA thực tế).</p>
+    </div>
+
+    <div class="control-bar">
+      <div class="pill-tabs">
+        <button class="pill-btn ${state.pm25Mode === 'fusion' ? 'active' : ''}" data-pm-mode="fusion">FPGA Bias Fusion (x16)</button>
+        <button class="pill-btn ${state.pm25Mode === 'dual_ema' ? 'active' : ''}" data-pm-mode="dual_ema">So sánh SMA vs Dual EMA</button>
+      </div>
+      <div class="control-group">
+        <label>KỊCH BẢN</label>
+        <select id="pm-scenario">
+          <option value="qc_fail" ${state.pm25Scenario === 'qc_fail' ? 'selected' : ''}>Nhiễu Spike + QC Gate</option>
+          <option value="spike" ${state.pm25Scenario === 'spike' ? 'selected' : ''}>Đột biến PM2.5 thực</option>
+          <option value="hysteresis" ${state.pm25Scenario === 'hysteresis' ? 'selected' : ''}>Dao động ngưỡng (Hysteresis)</option>
+          <option value="drift" ${state.pm25Scenario === 'drift' ? 'selected' : ''}>Trôi nền dài hạn (415h style)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>SHIFT S = ${state.pm25ShiftS} (α = 1/${Math.pow(2, state.pm25ShiftS)})</label>
+        <input id="pm-shift" type="range" min="2" max="6" value="${state.pm25ShiftS}" />
+      </div>
+      <label class="control-group" style="cursor:pointer">
+        <input id="pm-qc" type="checkbox" ${state.pm25QcGate ? 'checked' : ''} />
+        <span>Bật QC 2 tầng (|A-B| gate)</span>
+      </label>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:16px">
+      <div class="kpi-box"><div class="kpi-label">FUSED OUTPUT pF[t]</div><div class="kpi-value" style="color:var(--emerald-bright)">${lastFused.toFixed(2)}</div><div class="kpi-sub">µg/m³ (độ phân giải 0.0625)</div></div>
+      <div class="kpi-box"><div class="kpi-label">BIAS STATE b[t]</div><div class="kpi-value" style="color:var(--cyan)">${lastBias >= 0 ? '+' : ''}${lastBias.toFixed(2)}</div><div class="kpi-sub">Cập nhật bằng error >>> ${state.pm25ShiftS}</div></div>
+      <div class="kpi-box"><div class="kpi-label">BENCHMARK 415H (S=${rowS.s})</div><div class="kpi-value" style="color:var(--amber)">${rowS.mae}</div><div class="kpi-sub">MAE µg/m³ (CAMS gốc: 15.8884)</div></div>
+      <div class="kpi-box"><div class="kpi-label">ALERT HYSTERESIS</div><div class="kpi-value" style="color:${alertActive ? 'var(--rose)' : 'var(--emerald-bright)'}">${alertActive ? 'ALERT ON' : 'SAFE'}</div><div class="kpi-sub">Bật ≥ 35.375 · Tắt ≤ 32.0 µg/m³</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <strong>Biểu đồ mô phỏng thời gian thực (Causal Pre-Update x16 / Dual EMA)</strong>
+        <span class="mono" style="font-size:12px;color:var(--muted)">
+          ${state.pm25Mode === 'fusion' ? 'Xanh lá: Fused | Đỏ: PurpleAir | Xám đứt: CAMS | Chấm vàng: QC bị loại' : 'Đỏ đứt: Thô | Vàng: SMA(5) | Xanh lá: EMA nhanh (0.45) | Xanh dương: EMA chậm (0.10)'}
+        </span>
+      </div>
+      <div class="canvas-wrap"><canvas id="pm25-canvas" class="sim-canvas"></canvas></div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>APB3 Register Map (Click để kiểm tra thanh ghi)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Offset</th><th>Register</th><th>Access</th></tr></thead>
+            <tbody>
+              ${PM25_APB_REGS.map(
+                (r) => `
+                <tr class="clickable-row ${state.pm25ActiveReg === r.addr ? 'row-active' : ''}" data-reg="${r.addr}">
+                  <td class="mono" style="color:var(--emerald-bright)">${r.addr}</td>
+                  <td class="mono" style="font-weight:600">${r.name}</td>
+                  <td class="mono">${r.access}</td>
+                </tr>`
+              ).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="terminal" style="margin-top:10px">[${activeReg.addr}] ${activeReg.name} (${activeReg.access})
+${activeReg.desc}</div>
+      </div>
+
+      <div class="card">
+        <h3>Kết quả triển khai Tang Nano 9K & Hệ số S=2..6</h3>
+        <div class="chip-row" style="margin-bottom:12px">
+          <span class="chip chip-emerald">LUT: 490/8,640 (6%)</span>
+          <span class="chip chip-cyan">Reg: 283/6,693 (5%)</span>
+          <span class="chip chip-amber">Fmax: 58.705 MHz @ 27 MHz</span>
+          <span class="chip chip-violet">UART: 140/140 · APB3: 89/325</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>S</th><th>α</th><th>MAE</th><th>RMSE</th><th>Std (x16)</th></tr></thead>
+            <tbody>
+              ${PM25_S_TABLE.map(
+                (r) => `
+                <tr class="${r.s === state.pm25ShiftS ? 'row-active' : ''}">
+                  <td class="mono">${r.s}${r.s === 3 ? ' ★' : ''}</td>
+                  <td class="mono">${r.alpha}</td>
+                  <td class="mono">${r.mae.toFixed(4)}</td>
+                  <td class="mono">${r.rmse.toFixed(4)}</td>
+                  <td class="mono">${r.std.toFixed(2)}</td>
+                </tr>`
+              ).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-pm-mode]').forEach((b) => {
+    b.onclick = () => { state.pm25Mode = b.dataset.pmMode; renderPm25(); };
+  });
+  document.getElementById('pm-scenario').onchange = (e) => { state.pm25Scenario = e.target.value; renderPm25(); };
+  document.getElementById('pm-shift').oninput = (e) => { state.pm25ShiftS = Number(e.target.value); renderPm25(); };
+  document.getElementById('pm-qc').onchange = (e) => { state.pm25QcGate = e.target.checked; renderPm25(); };
+  el.querySelectorAll('[data-reg]').forEach((tr) => {
+    tr.onclick = () => { state.pm25ActiveReg = tr.dataset.reg; renderPm25(); };
+  });
+
+  drawPm25Chart(document.getElementById('pm25-canvas'), sim, state.pm25Mode);
+}
+
+// =========================================================================
+// RENDER SMARTT FLEET TELEMETRY
+// =========================================================================
+function renderSmartt() {
+  const el = document.getElementById('view-smartt');
+  if (!el) return;
+
+  const sim = runSmarttSim(state.smarttScenario);
+  const lastRaw = sim.rawPct[sim.rawPct.length - 1];
+  const lastFilt = sim.filteredPct[sim.filteredPct.length - 1];
+  const lastSpd = sim.speed[sim.speed.length - 1];
+
+  el.innerHTML = `
+    <div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-cyan">Bách Khoa Innovation 2026 · Round 2</span>
+        <span class="chip chip-emerald">Team BKUIT (HCMUT · UIT · RMIT)</span>
+        <span class="chip chip-amber">ESP32 + ADS1115 + React/TanStack + SQLite</span>
+      </div>
+      <h2>SmartT — Fuel Monitoring & Fleet Telemetry Console</h2>
+      <p>Trust The Signal: kết hợp mức nhiên liệu, trạng thái khóa điện (Ignition), gia tốc chuyển động và vị trí GPS trong cùng một bản ghi telemetry để phân biệt rõ <strong>sóng sánh đường xóc</strong>, <strong>nạp nhiên liệu</strong> và <strong>tụt nhiên liệu bất thường</strong>.</p>
+    </div>
+
+    <div class="control-bar">
+      <div class="control-group">
+        <label>XE ĐỘI</label>
+        <select id="sm-vehicle">
+          ${['XE-01 · Thủ Đức', 'XE-02 · Bình Dương', 'XE-03 · Đồng Nai']
+            .map((v) => `<option value="${v}" ${state.smarttVehicle === v ? 'selected' : ''}>${v}</option>`)
+            .join('')}
+        </select>
+      </div>
+      <div class="pill-tabs">
+        ${[
+          ['slosh', 'Chống sóng sánh (Median+EMA)'],
+          ['refuel', 'Kịch bản Nạp nhiên liệu'],
+          ['drop', 'Cảnh báo Tụt áp / Rút trộm'],
+          ['cruise', 'Chạy đường trường ổn định'],
+        ]
+          .map(
+            ([k, lbl]) =>
+              `<button class="pill-btn ${state.smarttScenario === k ? 'active' : ''}" data-sm-sc="${k}">${lbl}</button>`
+          )
+          .join('')}
+      </div>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:16px">
+      <div class="kpi-box"><div class="kpi-label">STABILIZED FUEL</div><div class="kpi-value" style="color:var(--cyan)">${lastFilt.toFixed(1)}%</div><div class="kpi-sub">Raw ADS1115: ${lastRaw.toFixed(1)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">SPEED / MOTION</div><div class="kpi-value" style="color:var(--emerald-bright)">${lastSpd} km/h</div><div class="kpi-sub">${lastSpd > 3 ? 'Vehicle Moving' : 'Ignition / Stationary'}</div></div>
+      <div class="kpi-box"><div class="kpi-label">PIPELINE STAGES</div><div class="kpi-value">4 Stages</div><div class="kpi-sub">Read → Stabilize → Classify → Review</div></div>
+      <div class="kpi-box"><div class="kpi-label">CLASSIFIED EVENTS</div><div class="kpi-value" style="color:${sim.events.some((e) => e.type === 'ALERT') ? 'var(--rose)' : 'var(--emerald-bright)'}">${sim.events.length}</div><div class="kpi-sub">${esc(state.smarttVehicle)}</div></div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+          <strong>Biểu đồ mức nhiên liệu thô vs đã lọc Median + EMA</strong>
+          <span class="mono" style="font-size:11.5px;color:var(--muted)">Vàng đứt: Raw | Xanh cyan: Stabilized</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="smartt-canvas" class="sim-canvas"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h3>Telemetry Event Log & Kiến trúc hệ thống</h3>
+        <div class="terminal" style="margin:10px 0;max-height:175px;overflow:auto">${
+          sim.events.length
+            ? sim.events.map((ev) => `[t=${String(ev.t).padStart(2, '0')}] [${ev.type}] ${ev.label}`).join('\n')
+            : '[OK] Không có biến động nhiên liệu bất thường trong cửa sổ quan sát.'
+        }</div>
+        <p style="font-size:13px"><strong>4 bề mặt vận hành thực tế:</strong></p>
+        <div class="chip-row">
+          <span class="chip chip-emerald">SmartT_Core_Demo (ESP32 + OLED)</span>
+          <span class="chip chip-cyan">server/app.py (Python + SQLite)</span>
+          <span class="chip chip-amber">apps/website (TanStack Start)</span>
+          <span class="chip chip-violet">apps/dashboard (Fleet Ops)</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('sm-vehicle').onchange = (e) => { state.smarttVehicle = e.target.value; renderSmartt(); };
+  el.querySelectorAll('[data-sm-sc]').forEach((b) => {
+    b.onclick = () => { state.smarttScenario = b.dataset.smSc; renderSmartt(); };
+  });
+
+  drawSmarttChart(document.getElementById('smartt-canvas'), sim);
+}
+
+// =========================================================================
+// RENDER EDGE VIBRATION MONITOR (CE339)
+// =========================================================================
+function renderVibration() {
+  const el = document.getElementById('view-vibration');
+  if (!el) return;
+
+  const sim = runVibrationSim(state.vibMode, state.vibPhase, state.vibNoise);
+
+  el.innerHTML = `
+    <div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-amber">CE339 Group N06 · Topic E2</span>
+        <span class="chip chip-emerald">ESP32 + MPU6050 (1 kHz)</span>
+        <span class="chip chip-cyan">MQTT + FastAPI + SQLite</span>
+      </div>
+      <h2>Edge Vibration & FFT Condition Monitor</h2>
+      <p>Nâng cấp trực tiếp từ dashboard FastAPI của đồ án CE339: theo dõi gia tốc 1 kHz, trích xuất RMS, Absolute Peak, Crest Factor và năng lượng phổ <strong>1x (20–30 Hz)</strong> / <strong>2x (45–55 Hz)</strong> qua giao thức MQTT.</p>
+    </div>
+
+    <div class="control-bar">
+      <div class="pill-tabs">
+        ${[
+          ['normal', 'Normal (Vận hành êm)'],
+          ['imbalance', 'Imbalance (Đỉnh 25 Hz)'],
+          ['loose', 'Loose Mounting (Hài 50 Hz)'],
+        ]
+          .map(
+            ([m, lbl]) =>
+              `<button class="pill-btn ${state.vibMode === m ? 'active' : ''}" data-vib-mode="${m}">${lbl}</button>`
+          )
+          .join('')}
+      </div>
+      <div class="pill-tabs">
+        <button class="pill-btn ${state.vibView === 'time' ? 'active' : ''}" data-vib-view="time">Time Waveform</button>
+        <button class="pill-btn ${state.vibView === 'fft' ? 'active' : ''}" data-vib-view="fft">FFT Spectrum</button>
+      </div>
+      <button class="btn" id="vib-toggle" style="padding:6px 12px;font-size:12.5px">${state.vibRunning ? '⏸ Tạm dừng stream' : '▶ Tiếp tục stream'}</button>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:16px">
+      <div class="kpi-box"><div class="kpi-label">RMS (g)</div><div class="kpi-value" id="vib-rms" style="color:var(--emerald-bright)">${sim.rms.toFixed(4)}</div><div class="kpi-sub">Root Mean Square X-axis</div></div>
+      <div class="kpi-box"><div class="kpi-label">ABSOLUTE PEAK (g)</div><div class="kpi-value" id="vib-peak" style="color:var(--cyan)">${sim.absPeak.toFixed(4)}</div><div class="kpi-sub">Đỉnh biên độ trong cửa sổ</div></div>
+      <div class="kpi-box"><div class="kpi-label">CREST FACTOR</div><div class="kpi-value" id="vib-crest" style="color:var(--amber)">${sim.crest.toFixed(3)}</div><div class="kpi-sub">Peak / RMS ratio</div></div>
+      <div class="kpi-box"><div class="kpi-label">FFT BANDS (g²)</div><div class="kpi-value" id="vib-bands" style="font-size:17px;color:var(--rose)">1x: ${sim.p1x.toFixed(3)} · 2x: ${sim.p2x.toFixed(3)}</div><div class="kpi-sub">20–30 Hz vs 45–55 Hz</div></div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <strong>${state.vibView === 'fft' ? 'Phân tích phổ FFT (20–30 Hz & 45–55 Hz)' : 'Tín hiệu gia tốc theo thời gian (MPU6050 X-axis)'}</strong>
+          <span class="mono" style="font-size:11.5px;color:var(--emerald-bright)">schema_version: 2</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="vib-canvas" class="sim-canvas"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>MQTT Interface Contract & Verification</h3>
+        <div class="terminal" style="margin:10px 0">Topic base: ce339/N06/e2/esp32-01
+  /telemetry  -> QoS 0 non-retained (RMS, peak, crest, FFT)
+  /status     -> QoS 0/1 retained + Last Will
+  /cmd        -> QoS 1 (command ID + 15s TTL)
+  /ack        -> QoS 0 duplicate-result caching
+
+Pins: MPU6050 SDA/SCL 21/22 | Button 18 | LEDs 25/26/27
+Local Tests: 25 Python tests + host-compiled C logic PASS</div>
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-vib-mode]').forEach((b) => {
+    b.onclick = () => { state.vibMode = b.dataset.vibMode; renderVibration(); };
+  });
+  el.querySelectorAll('[data-vib-view]').forEach((b) => {
+    b.onclick = () => { state.vibView = b.dataset.vibView; renderVibration(); };
+  });
+  document.getElementById('vib-toggle').onclick = () => {
+    state.vibRunning = !state.vibRunning;
+    renderVibration();
+  };
+
+  drawVibrationChart(document.getElementById('vib-canvas'), sim, state.vibView);
+}
+
+// =========================================================================
+// RENDER WILD RIFT 7.3F META & DPS LAB
+// =========================================================================
+function renderWildRift() {
+  const el = document.getElementById('view-wildrift');
+  if (!el) return;
+
+  const ch = WR_CHAMPIONS[state.wrChamp];
+  const dps = calcWildRiftDps(state.wrChamp, state.wrLevel, state.wrTarget);
+
+  el.innerHTML = `
+    <div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-rose">Patch 7.3f · Center Stage</span>
+        <span class="chip chip-amber">Crit 200% / 230% · AS Cap 3.00/s</span>
+        <span class="chip chip-cyan">Ported from D:/Game/Wildrift</span>
+      </div>
+      <h2>Wild Rift Meta, Bài Dị & DPS Lab (Patch 7.3f)</h2>
+      <p>Phiên bản tích hợp trực tiếp từ app React/TypeScript nghiên cứu Meta Server Trung Quốc (<code>lolm.qq.com</code>), giả lập DPS Build A vs Build B và tốc độ Clear Rừng chuẩn mốc Cua <strong>1:25</strong>.</p>
+    </div>
+
+    <div class="control-bar">
+      <div class="control-group">
+        <label>TƯỚNG</label>
+        <select id="wr-champ">
+          ${Object.entries(WR_CHAMPIONS)
+            .map(([k, v]) => `<option value="${k}" ${state.wrChamp === k ? 'selected' : ''}>${v.name}</option>`)
+            .join('')}
+        </select>
+      </div>
+      <div class="control-group">
+        <label>MỤC TIÊU</label>
+        <select id="wr-target">
+          ${Object.entries(WR_TARGETS)
+            .map(([k, v]) => `<option value="${k}" ${state.wrTarget === k ? 'selected' : ''}>${v.label}</option>`)
+            .join('')}
+        </select>
+      </div>
+      <div class="control-group">
+        <label>LEVEL ${state.wrLevel}</label>
+        <input id="wr-level" type="range" min="1" max="15" value="${state.wrLevel}" />
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="chip chip-emerald" style="margin-bottom:8px">BUILD A · ${esc(ch.buildA.keystone)}</div>
+        <h3>${esc(ch.buildA.name)}</h3>
+        <div class="grid cols-3" style="margin-top:12px">
+          <div class="kpi-box"><div class="kpi-label">TOTAL DPS</div><div class="kpi-value" style="color:var(--emerald-bright)">${dps.nowA.total}</div></div>
+          <div class="kpi-box"><div class="kpi-label">ATK SPEED</div><div class="kpi-value" style="color:var(--cyan)">${dps.nowA.as}/s</div></div>
+          <div class="kpi-box"><div class="kpi-label">CRIT RATE</div><div class="kpi-value" style="color:var(--amber)">${dps.nowA.critPct}%</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chip chip-cyan" style="margin-bottom:8px">BUILD B · ${esc(ch.buildB.keystone)}</div>
+        <h3>${esc(ch.buildB.name)}</h3>
+        <div class="grid cols-3" style="margin-top:12px">
+          <div class="kpi-box"><div class="kpi-label">TOTAL DPS</div><div class="kpi-value" style="color:var(--cyan)">${dps.nowB.total}</div></div>
+          <div class="kpi-box"><div class="kpi-label">ATK SPEED</div><div class="kpi-value">${dps.nowB.as}/s</div></div>
+          <div class="kpi-box"><div class="kpi-label">CRIT RATE</div><div class="kpi-value">${dps.nowB.critPct}%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <strong>Đường cong Power Spike Lv 1 → Lv 15 (Build A xanh lá vs Build B xanh dương)</strong>
+        <span class="mono" style="font-size:12px;color:var(--amber)">Vạch vàng: Level ${state.wrLevel} đang chọn</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="wr-canvas" class="sim-canvas"></canvas></div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Botlane Meta & Bài Dị Nổi Bật (7.3f)</h3>
+        <div style="display:grid;gap:10px;margin-top:10px">
+          ${WR_BOT_COMBOS.map(
+            (c) => `
+            <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface-2)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <strong>${esc(c.name)}</strong>
+                <span class="chip chip-emerald">${c.tier} · ${c.wr}% WR</span>
+              </div>
+              <div class="mono" style="font-size:11.5px;color:var(--cyan);margin:4px 0">${esc(c.items73)}</div>
+              <p style="font-size:12.5px;margin:4px 0">${esc(c.why)}</p>
+              <div style="font-size:12px;color:var(--amber)"><strong>Combo:</strong> ${esc(c.combo)}</div>
+            </div>`
+          ).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Đua Tốc Độ Clear Rừng 6 Bãi (Mốc Cua 1:25)</h3>
+        <div style="display:grid;gap:11px;margin-top:12px">
+          ${WR_JUNGLE_CLEAR.map((j) => {
+            const pct = Math.max(25, Math.min(100, ((92 - j.sec) / 20) * 100));
+            return `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+                  <span><strong>${esc(j.name)}</strong> <span class="mono" style="color:var(--emerald-bright)">${j.wr}% WR</span></span>
+                  <span class="mono">${j.clear} · ${j.hp}% HP</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,var(--emerald),var(--cyan))"></div></div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${esc(j.note)}</div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('wr-champ').onchange = (e) => { state.wrChamp = e.target.value; renderWildRift(); };
+  document.getElementById('wr-target').onchange = (e) => { state.wrTarget = e.target.value; renderWildRift(); };
+  document.getElementById('wr-level').oninput = (e) => { state.wrLevel = Number(e.target.value); renderWildRift(); };
+
+  drawWrDpsChart(document.getElementById('wr-canvas'), dps, state.wrLevel);
+}
+
+// =========================================================================
+// RENDER SILICON SANDBOX & PROJECT ARCHIVE
+// =========================================================================
+function renderSilicon() {
+  const el = document.getElementById('view-silicon');
+  if (!el) return;
+
+  const pipe = computePipelineCycle(state.rvCycle, state.rvForwarding);
+  const stageNames = ['IF (Fetch)', 'ID (Decode)', 'EX (Execute)', 'MEM (Memory)', 'WB (Writeback)'];
+
+  el.innerHTML = `
+    <div class="lab-header">
+      <div class="chip-row" style="margin-top:0;margin-bottom:10px">
+        <span class="chip chip-emerald">CE213 · RV32I 5-Stage</span>
+        <span class="chip chip-cyan">CE206 · MOESI N-Core</span>
+        <span class="chip chip-violet">Software & AI Notes</span>
+      </div>
+      <h2>Silicon Architecture Sandbox & Project Archive</h2>
+      <p>Mô phỏng trực quan đường ống <strong>RISC-V RV32I 5 tầng</strong> (Forwarding vs Load-Use Stall), máy trạng thái <strong>MOESI Cache Coherence</strong> và kho tổng hợp các dự án/trò chuyện khác trên máy.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+        <div>
+          <h3>RISC-V RV32I 5-Stage Pipeline Stepper (Chu kỳ CLK = ${state.rvCycle})</h3>
+          <div class="mono" style="font-size:12px;color:var(--emerald-bright)">${esc(pipe.note)}</div>
+        </div>
+        <div class="cta-row" style="margin-top:0">
+          <button class="btn" id="rv-prev">← Lùi CLK</button>
+          <button class="btn btn-primary" id="rv-next">CLK +1 →</button>
+          <button class="btn" id="rv-reset">Reset</button>
+          <label class="control-group" style="cursor:pointer">
+            <input id="rv-fwd" type="checkbox" ${state.rvForwarding ? 'checked' : ''} />
+            <span>Forwarding Unit</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="pipeline-stages">
+        ${pipe.stages
+          .map((inst, idx) => {
+            const isBubble = inst === 'NOP';
+            const label = inst === null ? 'IDLE' : isBubble ? 'BUBBLE (NOP)' : RV32I_PROGRAM[inst];
+            const cls = isBubble ? 'stall' : pipe.note.includes('FORWARDING') && idx === 2 ? 'fwd' : '';
+            return `
+              <div class="stage-box ${cls}">
+                <div class="stage-name">${stageNames[idx]}</div>
+                <div class="stage-inst">${esc(label)}</div>
+                <div class="stage-note">${isBubble ? 'Stall 1 chu kỳ' : inst !== null ? 'Active' : '—'}</div>
+              </div>`;
+          })
+          .join('')}
+      </div>
+
+      <div class="terminal">Chương trình mẫu (CE213 Hazard Sequence):
+  0: LW   x1, 0(x2)      # Lấy dữ liệu tại MEM -> gây 1 load-use stall với ADD
+  1: ADD  x3, x1, x4     # Phụ thuộc x1 từ LW (MEM/WB forwarding)
+  2: SUB  x5, x3, x6     # Phụ thuộc x3 từ ADD (EX/MEM forwarding -> 0 stall)
+  3: SW   x5, 4(x2)
+  4: BEQ  x5, x0, LOOP</div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+        <div>
+          <h3>MOESI Directory-Based Cache Coherence (CE206 DA2 · Line 0x0040)</h3>
+          <div class="mono" style="font-size:12px;color:var(--cyan)">Directory State: ${state.moesiDir} | Owner: ${state.moesiOwner}</div>
+        </div>
+        <button class="btn" id="moesi-reset">Reset Cache Line</button>
+      </div>
+
+      <div class="grid cols-4" style="margin-bottom:12px">
+        ${state.moesiCores
+          .map(
+            (st, i) => `
+          <div class="kpi-box">
+            <div class="kpi-label">CORE ${i}</div>
+            <div class="kpi-value" style="color:${st === 'M' ? 'var(--rose)' : st === 'O' ? 'var(--amber)' : st === 'E' ? 'var(--emerald-bright)' : st === 'S' ? 'var(--cyan)' : 'var(--muted)'}">${st}</div>
+            <div class="cta-row" style="margin-top:8px;gap:6px">
+              <button class="pill-btn" data-m-read="${i}">Read</button>
+              <button class="pill-btn" data-m-write="${i}">Write</button>
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
+      <div class="terminal" style="max-height:140px;overflow:auto">${state.moesiLog.slice(-5).join('\n')}</div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Kho Công Cụ & Dự Án Phần Mềm</h3>
+        <ul style="margin:8px 0 0 18px;color:var(--text-soft);font-size:13.5px">
+          <li><strong>Core Keeper Save & World Editor:</strong> Python 3.13 + PyQt5 + Brotli D3D11 shader map renderer (1,927 vật phẩm, 130 ô đồ, backup nguyên tử).</li>
+          <li><strong>Ôn tập Luật Thanh tra &amp; Đất đai:</strong> <a href="https://greeenyb.github.io/ontap-luat-thanhtra-datdai-2025/" target="_blank" rel="noopener">Web trắc nghiệm 570 câu (8 mục) ↗</a> trên GitHub Pages.</li>
+          <li><strong>IE106 UI/Storefront Audit:</strong> Nghiên cứu trải nghiệm & giao diện thương mại điện tử (Ananas / Arora / MTP Shop, điểm học phần 8.5/10).</li>
+          <li><strong>UIT Car Racing:</strong> Huấn luyện DeepLab segmentation trên tập MASK120/160.</li>
+          <li><strong>Minecraft AntarchyCraft:</strong> Phân tích & tối ưu TPS/RAM cho server LAN modpack.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ghi chú Gemini Business & .CV Domain</h3>
+        <ul style="margin:8px 0 0 18px;color:var(--text-soft);font-size:13.5px">
+          <li><strong>Domain <code>greenyb.cv</code>:</strong> Đã kích hoạt trên hệ sinh thái Ola.cv / Hola.cv DNS (<code>ns1.hola.cv</code>, <code>ns2.hola.cv</code>).</li>
+          <li><strong>Dùng với Gemini Business / Enterprise:</strong> Tạo email chuyển tiếp theo domain (vd <code>admin@greenyb.cv</code>) để nhận OTP kích hoạt cổng <code>business.gemini.google</code> (30 ngày thử) hoặc xác thực DNS TXT/MX cho Google Workspace.</li>
+          <li><strong>Ưu đãi Sinh viên UIT:</strong> Có thể dùng email <code>.edu.vn</code> xác minh SheerID để nhận Google AI Pro 1 năm cho nhu cầu cá nhân.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('rv-prev').onclick = () => { state.rvCycle = Math.max(0, state.rvCycle - 1); renderSilicon(); };
+  document.getElementById('rv-next').onclick = () => { state.rvCycle = Math.min(11, state.rvCycle + 1); renderSilicon(); };
+  document.getElementById('rv-reset').onclick = () => { state.rvCycle = 0; renderSilicon(); };
+  document.getElementById('rv-fwd').onchange = (e) => { state.rvForwarding = e.target.checked; renderSilicon(); };
+
+  document.getElementById('moesi-reset').onclick = () => {
+    state.moesiCores = ['I', 'I', 'I', 'I'];
+    state.moesiDir = 'UN';
+    state.moesiOwner = '-';
+    state.moesiLog = ['[RESET] Cache line 0x0040 trở về I / Directory = UN'];
+    renderSilicon();
+  };
+  el.querySelectorAll('[data-m-read]').forEach((b) => {
+    b.onclick = () => runMoesi('READ', Number(b.dataset.mRead));
+  });
+  el.querySelectorAll('[data-m-write]').forEach((b) => {
+    b.onclick = () => runMoesi('WRITE', Number(b.dataset.mWrite));
+  });
+}
+
+function runMoesi(op, coreIdx) {
+  const c = [...state.moesiCores];
+  const cur = c[coreIdx];
+  let msg = '';
+
+  if (op === 'READ') {
+    if (cur !== 'I') {
+      msg = `[READ HIT] Core ${coreIdx} đọc trực tiếp trạng thái ${cur}`;
+    } else {
+      const othersActive = c.some((s, i) => i !== coreIdx && s !== 'I');
+      if (!othersActive) {
+        c[coreIdx] = 'E';
+        state.moesiDir = 'EX';
+        state.moesiOwner = `Core ${coreIdx}`;
+        msg = `[READ MISS → E] Không có sharer khác, Core ${coreIdx} nhận Exclusive`;
+      } else {
+        for (let i = 0; i < 4; i++) {
+          if (c[i] === 'M' || c[i] === 'O') {
+            c[i] = 'O';
+            state.moesiOwner = `Core ${i}`;
+          } else if (c[i] === 'E') {
+            c[i] = 'S';
+          }
+        }
+        c[coreIdx] = 'S';
+        state.moesiDir = 'SH';
+        msg = `[READ MISS → S] Snoop dữ liệu từ Owner/Sharer, Core ${coreIdx} vào trạng thái S`;
+      }
+    }
+  } else {
+    // WRITE: invalidate all other sharers, become M
+    for (let i = 0; i < 4; i++) {
+      if (i !== coreIdx && c[i] !== 'I') c[i] = 'I';
+    }
+    c[coreIdx] = 'M';
+    state.moesiDir = 'EX';
+    state.moesiOwner = `Core ${coreIdx}`;
+    msg = `[WRITE → M] Gửi Invalidate các sharer khác, Core ${coreIdx} giữ bản Modified duy nhất`;
+  }
+
+  state.moesiCores = c;
+  state.moesiLog.push(msg);
+  renderSilicon();
+}
+
+// =========================================================================
+// COMMAND PALETTE & PRINT CV
+// =========================================================================
+function openCommandPalette() {
+  const modal = document.getElementById('cmd-modal');
+  const input = document.getElementById('cmd-input');
+  if (!modal || !input) return;
+  modal.classList.add('open');
+  input.value = '';
+  renderCommandItems('');
+  setTimeout(() => input.focus(), 20);
+}
+
+function renderCommandItems(query) {
+  const list = document.getElementById('cmd-list');
+  if (!list) return;
+  const q = query.trim().toLowerCase();
+  const actions = [
+    { label: 'Hub & Interactive CV (Trang chủ)', tag: 'Tab', fn: () => switchTab('hub') },
+    { label: 'PM2.5 Adaptive-Bias FPGA & Dual-EMA Lab', tag: 'Lab', fn: () => switchTab('pm25') },
+    { label: 'SmartT Fleet Telemetry Dashboard', tag: 'Lab', fn: () => switchTab('smartt') },
+    { label: 'Edge Vibration & FFT Monitor (CE339)', tag: 'Lab', fn: () => switchTab('vibration') },
+    { label: 'Wild Rift Patch 7.3f Meta & DPS Simulator', tag: 'Lab', fn: () => switchTab('wildrift') },
+    { label: 'RISC-V RV32I Pipeline & MOESI Sandbox', tag: 'Lab', fn: () => switchTab('silicon') },
+    { label: 'Đổi giao diện Dark / Light Mode', tag: 'Action', fn: () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyThemeAndLang(); renderActiveCharts(); } },
+    { label: 'Đổi ngôn ngữ Tiếng Việt / English', tag: 'Action', fn: () => { state.lang = state.lang === 'vi' ? 'en' : 'vi'; applyThemeAndLang(); renderAll(); } },
+    { label: 'Xuất / In Harvard CV (PDF)', tag: 'Print', fn: () => window.print() },
+  ].filter((a) => !q || a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q));
+
+  list.innerHTML = actions
+    .map(
+      (a, idx) => `
+      <div class="cmd-item" data-cmd-idx="${idx}">
+        <span>${esc(a.label)}</span>
+        <span class="chip">${esc(a.tag)}</span>
+      </div>`
+    )
+    .join('');
+
+  list.querySelectorAll('.cmd-item').forEach((item) => {
+    item.onclick = () => {
+      document.getElementById('cmd-modal').classList.remove('open');
+      actions[Number(item.dataset.cmdIdx)].fn();
+    };
+  });
+}
+
+function renderActiveCharts() {
+  if (state.tab === 'pm25') {
+    const sim = runPm25Sim(state.pm25Scenario, state.pm25ShiftS, state.pm25QcGate);
+    drawPm25Chart(document.getElementById('pm25-canvas'), sim, state.pm25Mode);
+  } else if (state.tab === 'smartt') {
+    const sim = runSmarttSim(state.smarttScenario);
+    drawSmarttChart(document.getElementById('smartt-canvas'), sim);
+  } else if (state.tab === 'vibration') {
+    const sim = runVibrationSim(state.vibMode, state.vibPhase, state.vibNoise);
+    drawVibrationChart(document.getElementById('vib-canvas'), sim, state.vibView);
+  } else if (state.tab === 'wildrift') {
+    const dps = calcWildRiftDps(state.wrChamp, state.wrLevel, state.wrTarget);
+    drawWrDpsChart(document.getElementById('wr-canvas'), dps, state.wrLevel);
+  }
+}
+
+function renderAll() {
+  // Update nav labels
+  const mapNav = {
+    hub: 'navHub',
+    pm25: 'navPm25',
+    smartt: 'navSmartt',
+    vibration: 'navVib',
+    wildrift: 'navWr',
+    silicon: 'navSilicon',
+  };
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    const k = mapNav[btn.dataset.tab];
+    if (k) btn.textContent = t(k);
+  });
+
+  renderHub();
+  renderPm25();
+  renderSmartt();
+  renderVibration();
+  renderWildRift();
+  renderSilicon();
+  renderActiveCharts();
+}
+
+function startVibrationLoop() {
+  setInterval(() => {
+    if (state.tab === 'vibration' && state.vibRunning) {
+      state.vibPhase += 0.35;
+      const sim = runVibrationSim(state.vibMode, state.vibPhase, state.vibNoise);
+      const canvas = document.getElementById('vib-canvas');
+      if (canvas) drawVibrationChart(canvas, sim, state.vibView);
+      const rEl = document.getElementById('vib-rms');
+      const pEl = document.getElementById('vib-peak');
+      const cEl = document.getElementById('vib-crest');
+      const bEl = document.getElementById('vib-bands');
+      if (rEl) rEl.textContent = sim.rms.toFixed(4);
+      if (pEl) pEl.textContent = sim.absPeak.toFixed(4);
+      if (cEl) cEl.textContent = sim.crest.toFixed(3);
+      if (bEl) bEl.textContent = `1x: ${sim.p1x.toFixed(3)} · 2x: ${sim.p2x.toFixed(3)}`;
+    }
+  }, 180);
+}
+
+function initApp() {
+  document.body.classList.add('js-ready');
+  applyThemeAndLang();
+
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      switchTab(btn.dataset.tab);
+    };
+  });
+  document.getElementById('brand-home').onclick = () => switchTab('hub');
+  document.getElementById('btn-theme').onclick = () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyThemeAndLang();
+    renderActiveCharts();
+  };
+  document.getElementById('btn-lang').onclick = () => {
+    state.lang = state.lang === 'vi' ? 'en' : 'vi';
+    applyThemeAndLang();
+    renderAll();
+  };
+  document.getElementById('btn-cmd').onclick = openCommandPalette;
+
+  const cmdModal = document.getElementById('cmd-modal');
+  const detailModal = document.getElementById('detail-modal');
+  cmdModal.onclick = (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); };
+  detailModal.onclick = (e) => { if (e.target === detailModal) detailModal.classList.remove('open'); };
+  document.getElementById('cmd-input').oninput = (e) => renderCommandItems(e.target.value);
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCommandPalette();
+    } else if (e.key === 'Escape') {
+      cmdModal.classList.remove('open');
+      detailModal.classList.remove('open');
+    }
+  });
+  window.addEventListener('resize', renderActiveCharts);
+
+  renderAll();
+  const initialHash = (location.hash || '').replace('#', '');
+  switchTab(initialHash || 'hub');
+  startVibrationLoop();
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('DOMContentLoaded', initApp);
+}
+})();
+  </script>
+</body>
+</html>

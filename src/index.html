@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ resume.basics.name | default: "Trần Minh Nhật" | escape }} | greenyb.cv — Silicon, Embedded &amp; Web Labs</title>
+  <meta name="description" content="{{ resume.basics.label | default: 'Computer Engineering Portfolio & Interactive Engineering Labs' | escape }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/*INJECT_CSS*/
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <div class="brand-mark">GB</div>
+        <div>
+          <span>greenyb.cv</span>
+          <span class="brand-sub">{{ resume.basics.name | default: "Trần Minh Nhật" | escape }} · UIT CE</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <a class="nav-tab active" href="#view-hub" data-tab="hub">Hub &amp; CV</a>
+        <a class="nav-tab" href="#view-pm25" data-tab="pm25">PM2.5 FPGA</a>
+        <a class="nav-tab" href="#view-smartt" data-tab="smartt">SmartT Fleet</a>
+        <a class="nav-tab" href="#view-vibration" data-tab="vibration">Vibration FFT</a>
+        <a class="nav-tab" href="#view-wildrift" data-tab="wildrift">Wild Rift 7.3f</a>
+        <a class="nav-tab" href="#view-silicon" data-tab="silicon">Silicon &amp; Labs</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn js-only-hint" id="btn-cmd" title="Command Palette">⌘ Search <span class="kbd">Ctrl+K</span></button>
+        <button class="icon-btn js-only-hint" id="btn-lang" title="Toggle VI/EN">VI</button>
+        <button class="icon-btn js-only-hint" id="btn-theme" title="Toggle Dark/Light">☀ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container no-print">
+    <section id="view-hub" class="view active"><!--STATIC_HUB--></section>
+    <section id="view-pm25" class="view"><!--STATIC_PM25--></section>
+    <section id="view-smartt" class="view"><!--STATIC_SMARTT--></section>
+    <section id="view-vibration" class="view"><!--STATIC_VIBRATION--></section>
+    <section id="view-wildrift" class="view"><!--STATIC_WILDRIFT--></section>
+    <section id="view-silicon" class="view"><!--STATIC_SILICON--></section>
+  </main>
+
+  <footer class="no-print">
+    <div class="container footer-flex">
+      <div>
+        <strong>{{ resume.basics.name | default: "Trần Minh Nhật" | escape }}</strong> ({{ resume.basics.label | default: "Computer Engineering — UIT VNU-HCM" | escape }}) ·
+        <a href="mailto:{{ resume.basics.email | default: '23521100@gm.uit.edu.vn' | escape }}">{{ resume.basics.email | default: "23521100@gm.uit.edu.vn" | escape }}</a>
+      </div>
+      <div class="mono" style="font-size:12px">
+        greenyb.cv · Unified Interactive Engineering Hub
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Harvard Resume (matching D:\UIT\Intern\main.tex) -->
+  <section id="view-print-cv" class="print-only harvard-cv">
+    <h1>{{ resume.basics.name | default: "TRẦN MINH NHẬT" | escape }}</h1>
+    <div class="cv-meta">
+      Email: {{ resume.basics.email | default: "23521100@gm.uit.edu.vn" | escape }} &nbsp;|&nbsp;
+      Web: https://greenyb.cv &nbsp;|&nbsp;
+      GitHub: github.com/GreeenyB &nbsp;|&nbsp;
+      LinkedIn: linkedin.com/in/trần-minh-nhật-a7a376392
+    </div>
+
+    <h2>Education</h2>
+    <div class="cv-row"><span>University of Information Technology — VNU-HCM</span><span>Thủ Đức, TP.HCM</span></div>
+    <div class="cv-row" style="font-weight:normal"><span>B.Eng. in Computer Engineering, GPA: 8.0/10</span><span>Expected 2027</span></div>
+    <p style="margin:3px 0 0"><strong>Relevant Coursework:</strong> Digital System Design with HDL, VLSI Design, Digital Logic, Embedded Systems, Microprocessors &amp; Microcontrollers, Electronics, Computer Architecture, Operating Systems.</p>
+
+    <h2>Projects</h2>
+    <div class="cv-row"><span>PM2.5 Adaptive-Bias FPGA IP Core <em>(Verilog, Tang Nano 9K, APB3, UART)</em></span><span>2026</span></div>
+    <ul>
+      <li>Bus-independent x16 integer adaptive-bias RTL core (α = 1/8) reducing CAMS MAE from 15.8884 to 4.7259 µg/m³ across 415h validation.</li>
+      <li>Verified 140/140 physical UART transactions (0 mismatch) on Tang Nano 9K (6% LUTs, 58.7 MHz Fmax) and 89/325 APB3 RTL checks.</li>
+    </ul>
+
+    <div class="cv-row"><span>RISC-V RV32I Pipelined Processor <em>(Verilog, Quartus, ModelSim)</em></span><span>Feb–Jun 2026</span></div>
+    <ul>
+      <li>Co-developed a 5-stage RV32I processor with forwarding, load-use stalling, and branch/jump redirect handling.</li>
+      <li>Verified LSU, control, forwarding/hazard logic and memory behavior with Quartus and ModelSim testbenches.</li>
+    </ul>
+
+    <div class="cv-row"><span>MOESI Directory-Based Cache Coherence Controller <em>(Verilog, Python)</em></span><span>2026</span></div>
+    <ul>
+      <li>Parameterized N-core directory-based MOESI controller (I/E/M/S/O &amp; UN/SH/EX) with Python golden model scoreboard (319 checks, 0 errors; N=2..16).</li>
+    </ul>
+
+    <div class="cv-row"><span>FP16 Floating-Point Unit <em>(Verilog, Quartus, BDF)</em></span><span>Dec 2025</span></div>
+    <ul>
+      <li>Designed a half-precision FPU with add/sub and multi-cycle FSM-based multiply/divide datapath and controller separation.</li>
+    </ul>
+
+    <div class="cv-row"><span>Power Monitoring System <em>(STM32F4, ESP32, C)</em></span><span>Nov 2025–Jan 2026</span></div>
+    <ul>
+      <li>Built an STM32F407 + ESP32 power monitor with ZMPT101B/SCT013 sensors, SSD1306 OLED via I2C, ADC RMS math, UART, SSR protection &amp; watchdog.</li>
+    </ul>
+
+    <div class="cv-row"><span>RISC-V Assembler, Cache Simulator &amp; ISS <em>(Python, RISC-V)</em></span><span>Feb–Jun 2026</span></div>
+    <ul>
+      <li>Team Project 1 (9.0/10): two-pass RV32I assembler, configurable split L1 / unified L2 cache simulator, and RISC-V ISS.</li>
+    </ul>
+
+    <div class="cv-row"><span>CMOS/VLSI Cell Design Flow <em>(Synopsys Custom Compiler, HSPICE, StarRC)</em></span><span>Mar–Jun 2026</span></div>
+    <ul>
+      <li>Completed schematic, layout, DRC/LVS, parasitic extraction, and post-layout simulation for CMOS standard cells (Digital IC Design 8.8/10).</li>
+    </ul>
+
+    <h2>Skills &amp; Languages</h2>
+    <ul>
+      <li><strong>HDL &amp; Digital Design:</strong> Verilog, Intel Quartus, ModelSim, RTL, FSM, testbench, APB3/UART</li>
+      <li><strong>VLSI &amp; IC Tools:</strong> Synopsys Custom Compiler, HSPICE, StarRC, DRC/LVS, parasitic extraction, post-layout simulation</li>
+      <li><strong>Embedded &amp; Software:</strong> STM32F4, CubeIDE, FreeRTOS coursework, ESP32, C/C++, Python, TypeScript/React, Git, Linux, LaTeX</li>
+      <li><strong>Languages:</strong> Vietnamese (Native), English (TOEIC 970 / 990 Listening &amp; Reading)</li>
+    </ul>
+
+    <h2>Activities</h2>
+    <div class="cv-row"><span>Bách Khoa Innovation 2026 — SmartT <em>(Team BKUIT, ESP32, React, Python)</em></span><span>2026</span></div>
+    <ul>
+      <li>Round 2 participant; contributed to an ESP32 fleet fuel-monitoring prototype with ADS1115 acquisition, Median/EMA filtering, OLED, and dashboard.</li>
+    </ul>
+  </section>
+
+  <!-- Command Palette Modal -->
+  <div id="cmd-modal" class="modal-backdrop no-print">
+    <div class="modal-card">
+      <input id="cmd-input" class="cmd-input" placeholder="Tìm tab, lab mô phỏng hoặc thao tác (Ctrl+K)..." />
+      <div id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop no-print">
+    <div class="modal-card" id="detail-modal-body"></div>
+  </div>
+
+  <script>
+/*INJECT_JS*/
+  </script>
+</body>
+</html>
